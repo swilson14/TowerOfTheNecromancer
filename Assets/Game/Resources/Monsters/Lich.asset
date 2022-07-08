@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e856b76d89b28d48bf3dc0cc56fa7f2, type: 3}
+  m_Name: Lich
+  m_EditorClassIdentifier: 
+  name: Lich
+  description: Spell casting undead
+  frontSprite: {fileID: 21300000, guid: db167a6f101d9074991d0c393046ca4b, type: 3}
+  type: 2
+  maxHp: 15
+  attack: 2
+  defense: 2
+  magicPower: 10
+  magicDefense: 8
+  speed: 5
+  learnableSpells:
+  - spellBase: {fileID: 11400000, guid: a59aab96842c1ab458fb4aa13da19af6, type: 2}
+    level: 10
