@@ -2,15 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using System.Threading;
 
 public class BattleDialogBox : MonoBehaviour
 {
     [SerializeField] int lettersPerSecond;
     [SerializeField] Color highlightedColor;
-    [SerializeField] Text dialogText;
+    [SerializeField] TMP_Text dialogText;
 
     [SerializeField] GameObject actionSelector;
-    [SerializeField] List<Text> ActionTexts;
+    [SerializeField] List<TMP_Text> ActionTexts;
 
     public void SetDialog(string dialog)
     {
@@ -20,12 +22,12 @@ public class BattleDialogBox : MonoBehaviour
     public IEnumerator TypeDialog(string dialog)
     {
         dialogText.text = "";
-        foreach (var letter in dialog.ToCharArray())
+        foreach (char letter in dialog.ToCharArray())
         {
             dialogText.text += letter;
             yield return new WaitForSeconds(1f/lettersPerSecond);
         }
-
+ 
     }
 
     public void EnableDialogText(bool enabled)

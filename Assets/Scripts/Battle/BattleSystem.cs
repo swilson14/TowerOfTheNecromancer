@@ -1,16 +1,24 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Timers;
 using UnityEngine;
 
 public enum BattleState
 {
     StartState,
-    PlayerAction,
-    PlayerMove,
-    EnemyMove,
+    ActionSelection,
+    PerformAttack,
     Busy
 }
+public enum BattleResult
+{
+    Victory,
+    Defeat,
+    Fled
+}
+
+
 public class BattleSystem : MonoBehaviour
 {
     [SerializeField] BattleUnit playerUnit;
@@ -18,82 +26,121 @@ public class BattleSystem : MonoBehaviour
     [SerializeField] BattleHud playerHud;
     [SerializeField] BattleHud enemyHud;
     [SerializeField] BattleDialogBox dialogBox;
+    
 
-    public event Action<bool> OnBattleOver;
+    public event Action<BattleResult> OnBattleOver;
 
     BattleState state;
     int currentAction;
+    bool isBossBattle;
 
-
-    public void StartBattle()
+    public void StartBattle(MonsterBase mbase)
     {
-        StartCoroutine(SetupBattle());
+        StartCoroutine(SetupBattle(mbase));
     }
-    public IEnumerator SetupBattle()
+    public IEnumerator SetupBattle(MonsterBase mbase)
     {
-        playerUnit.Setup();
-        enemyUnit.Setup();
+        playerUnit.Setup(mbase);
+        enemyUnit.Setup(mbase);
         playerHud.SetData(playerUnit.Player);
         enemyHud.SetData(enemyUnit.Monster);
 
+        isBossBattle = enemyUnit.Monster.monsterBase.IsBoss;
+
         yield return dialogBox.TypeDialog($"Enemy {enemyUnit.Monster.monsterBase.Name} appeared!");
         yield return new WaitForSeconds(1f);
-        PlayerAction();
 
+        ChooseFirstTurn();
     }
 
-    void PlayerAction()
-    {
-        state = BattleState.PlayerAction;
+    void ActionSelection()
+    {       
         StartCoroutine(dialogBox.TypeDialog("Choose an action"));
         dialogBox.EnableActionSelector(true);
+        Timer timer = new Timer(1000);
+        timer.Elapsed += enablePlayerAction;
+        timer.AutoReset = false;
+        timer.Enabled = true;
     }
 
-    IEnumerator PerformPlayerAttack()
+    private void enablePlayerAction(object sender, ElapsedEventArgs e)
     {
-        state = BattleState.Busy;
+        state = BattleState.ActionSelection;
+    }
+
+    IEnumerator PlayerAttack()
+    {
+        state = BattleState.PerformAttack;
+
         yield return dialogBox.TypeDialog("You attacked");
+
+        playerUnit.PlayAttackAnimation();
         yield return new WaitForSeconds(1f);
+        enemyUnit.PlayHitAnimation();
         bool isDead = enemyUnit.Monster.TakeDamage(playerUnit.Player);
         yield return enemyHud.UpdateMonsterHP();
         if (isDead)
         {
-            yield return dialogBox.TypeDialog($"{enemyUnit.Monster.monsterBase.Name} Slain");
+            yield return dialogBox.TypeDialog($"Enemy {enemyUnit.Monster.monsterBase.Name} slain");
+            enemyUnit.PlayFaintAnimation();
+
+            // Exp Gain
+            int expYield = enemyUnit.Monster.monsterBase.ExpYield;
+            int enemyLevel = enemyUnit.Monster.level;
+
+            int expGain = Mathf.FloorToInt((expYield * enemyLevel));
+            playerUnit.Player.currentExp += expGain;
+            yield return dialogBox.TypeDialog($"You gained {expGain} exp");
+            yield return playerHud.setExpSmooth();
+
+            // Check Level Up
+            while (playerUnit.Player.CheckForLevelUp())
+            {
+                playerHud.SetLevel();
+                yield return dialogBox.TypeDialog($"You grew to level {playerUnit.Player.Level}");
+
+                yield return playerHud.setExpSmooth(true);
+
+            }
+
 
             yield return new WaitForSeconds(2f);
-            OnBattleOver(true);
+            OnBattleOver(BattleResult.Victory);
         }
         else 
         {
-            StartCoroutine(EnemyMove());
+            StartCoroutine(EnemyAttack());
         }
     }
 
-    IEnumerator EnemyMove()
+    IEnumerator EnemyAttack()
     {
-        state = BattleState.EnemyMove;
+        state = BattleState.PerformAttack;
         yield return dialogBox.TypeDialog($"{enemyUnit.Monster.monsterBase.Name} attacked");
+        enemyUnit.PlayAttackAnimation();
         yield return new WaitForSeconds(1f);
+        playerUnit.PlayHitAnimation();
         bool isDead = playerUnit.Player.TakeDamage(enemyUnit.Monster);
         yield return playerHud.UpdatePlayerHP();
 
         if (isDead)
         {
             yield return dialogBox.TypeDialog($"You were defeated");
+            playerUnit.PlayFaintAnimation();
 
             yield return new WaitForSeconds(2f);
-            OnBattleOver(false);
+            OnBattleOver(BattleResult.Defeat);
         }
         else
         {
-            PlayerAction();
+            ActionSelection();
         }
     }
 
 
     public void HandleUpdate()
     {
-        if (state == BattleState.PlayerAction)
+        if (state == BattleState.ActionSelection)
         {
             HandleActionSelection();
         }
@@ -123,16 +170,46 @@ public class BattleSystem : MonoBehaviour
             {
                 dialogBox.EnableActionSelector(false);
                 dialogBox.EnableDialogText(true);
-                StartCoroutine(PerformPlayerAttack());
-                Debug.Log("Attack!");
+                StartCoroutine(PlayerAttack());            
             }
             else if (currentAction == 1)
             {
-                Debug.Log("Ran away");
+                StartCoroutine(TryToFlee());              
             }
         }
 
     }
+
+    void ChooseFirstTurn()
+    {
+        if (playerUnit.Player.Speed >= enemyUnit.Monster.Speed)
+        {
+            ActionSelection();
+        }
+        else 
+        {
+            StartCoroutine(EnemyAttack());
+        }
+        
+    }
+
+
+    public IEnumerator TryToFlee()
+    {
+        state = BattleState.Busy;
+
+        if (isBossBattle)
+        {
+            yield return (dialogBox.TypeDialog("You can't run from this fight"));
+            ActionSelection();
+            yield break;
+        }
+
+        yield return (dialogBox.TypeDialog("You fled the battle"));
+        yield return new WaitForSeconds(1f);
+        OnBattleOver(BattleResult.Fled);
+    }
+
 
 
 }

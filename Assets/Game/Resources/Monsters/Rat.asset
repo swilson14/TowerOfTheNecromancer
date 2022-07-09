@@ -17,8 +17,12 @@ MonoBehaviour:
   frontSprite: {fileID: 21300000, guid: 69650f35d7f62a846b842e629a1234ec, type: 3}
   type: 1
   maxHp: 4
+  maxMp: 0
   attack: 1
   defense: 1
   magicPower: 0
   magicDefense: 1
   speed: 5
+  isBoss: 0
+  expYield: 2
+  learnableSpells: []

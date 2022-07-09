@@ -24,32 +24,60 @@ public class Player
 
     public int expToLevel;
     public int CurrentHP { get; set; }
-    public int MaxHp { get; set; }
     public int MaxMp { get; set; }
-    public int Attack { get; set; }
-    public int Defense { get; set; }
-    public int MagicPower { get; set; }
-    public int MagicDefense { get; set; }
-    public int Speed { get; set; }
+
+
+    public int MaxHp
+    {
+        get { return Mathf.FloorToInt(startingHp + 5 * level) ; }
+      
+    }
+
+    public int Attack
+    {
+        get { return startingAttack + level; }
+    }
+
+    public int Defense
+    {
+        get { return startingDefense + level; }
+    }
+
+    public int MagicPower
+    {
+        get { return startingMagicPower + level; }
+    }
+
+    public int MagicDefense
+    {
+        get { return startingMagicDefense + level ; }
+    }
+
+    public int Speed
+    {
+        get { return startingSpeed + level; }
+    }
+
+
     public List<LearnableSpell> LearnableSpells { get; set; }
-
-
 
     public Player(string pName)
     {
         name = pName;
         level = startingLevel;
-        MaxHp = startingHp;
-        Attack = startingAttack;
-        Defense = startingDefense;
-        MagicPower = startingMagicPower;
-        MagicDefense = startingMagicDefense;
-        Speed = startingSpeed;
         MaxMp = startingMp;
         CurrentHP = MaxHp;
         currentExp = 0;
-        expToLevel = (int)Mathf.Floor(Level * Level * 5 * 0.75f);
+        expToLevel = 0;
+    }
 
+    public int GetExpForLevel(int level)
+    {
+        if (level == 1)
+        {
+            return 0;
+        }
+        return (int) Mathf.Floor(level * level * 5 * 0.5f);
     }
 
     public bool TakeDamage(Monster attacker)
@@ -64,7 +92,17 @@ public class Player
 
         }
         return false;
-
     }
+
+    public bool CheckForLevelUp()
+    {
+        if (currentExp >= GetExpForLevel(Level+1))
+        {
+            level++;
+            return true;
+        }
+        return false;
+    }
+
 
 }

@@ -67,7 +67,7 @@ public class PlayerController : MonoBehaviour
     {
         isMoving = true;
 
-        while ((targetPos - transform.position).sqrMagnitude > Mathf.Epsilon)
+        while ((targetPos - transform.position).sqrMagnitude > Mathf.Epsilon && (targetPos - transform.position).sqrMagnitude < 2 && isMoving )
         {
             transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
             yield return null;
@@ -77,8 +77,17 @@ public class PlayerController : MonoBehaviour
         isMoving = false;
 
         CheckForEncounters();
-
     }
+
+    public IEnumerator Teleport(Vector3 targetPos)
+    {
+        isMoving = false;
+        yield return new WaitForSeconds(0.3f);
+        animator.SetBool("isMoving", false);
+        transform.position = targetPos;
+        yield return null;       
+    }
+
     private void CheckForEncounters()
     {
         if (insideDungeon)

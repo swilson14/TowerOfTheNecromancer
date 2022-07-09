@@ -30,32 +30,32 @@ public class Monster
 
     public int MaxHp
     {
-        get { return Mathf.FloorToInt((monsterBase.MaxHp * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.MaxHp * level) / 2f) + 5; }
     }
 
     public int Attack 
     {
-        get { return Mathf.FloorToInt((monsterBase.Attack * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.Attack * level) / 2f) + 1; }
     }
 
     public int Defense
     {
-        get { return Mathf.FloorToInt((monsterBase.Defense * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.Defense * level) / 2f) + 1; }
     }
 
     public int MagicPower
     {
-        get { return Mathf.FloorToInt((monsterBase.MagicPower * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.MagicPower * level) / 2f) + 1; }
     }
 
     public int MagicDefense
     {
-        get { return Mathf.FloorToInt((monsterBase.MagicDefense * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.MagicDefense * level) / 2f) + 1; }
     }
 
     public int Speed
     {
-        get { return Mathf.FloorToInt((monsterBase.Speed * level) / 100f) + 1; }
+        get { return Mathf.FloorToInt((monsterBase.Speed * level) / 2f) + 1; }
     }
 
     public bool TakeDamage(Player attacker)

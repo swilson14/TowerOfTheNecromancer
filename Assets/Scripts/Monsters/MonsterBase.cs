@@ -45,12 +45,26 @@ public class MonsterBase : ScriptableObject
     [SerializeField] int magicPower;
     [SerializeField] int magicDefense;
     [SerializeField] int speed;
+    [SerializeField] bool isBoss;
+    [SerializeField] int expYield;
 
     [SerializeField] List<LearnableSpell> learnableSpells;
+
+
 
     public string Name 
     {
         get { return name; }
+    }
+
+    public int ExpYield
+    {
+        get { return expYield; }
+    }
+
+    public bool IsBoss
+    {
+        get { return isBoss; }
     }
 
     public string Description
