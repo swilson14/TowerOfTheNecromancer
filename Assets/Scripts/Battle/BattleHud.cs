@@ -9,9 +9,14 @@ public class BattleHud : MonoBehaviour
     [SerializeField] Text levelText;
     [SerializeField] HPBar hpBar;
     private float normalizedHp;
+
+    Monster _monster;
+    Player _player;
+
     public void SetData(Player player)
     {
-        normalizedHp = player.CurrentHP / player.MaxHp;
+        _player = player;
+        normalizedHp = (float)player.CurrentHP / player.MaxHp;
         nameText.text = player.Name;
         levelText.text = "lvl " + player.Level;
         hpBar.SetHP(normalizedHp);        
@@ -19,10 +24,24 @@ public class BattleHud : MonoBehaviour
 
     public void SetData(Monster monster)
     {
+        _monster = monster;
         normalizedHp = monster.CurrentHP / monster.MaxHp;
         nameText.text = monster.monsterBase.Name;
         levelText.text = "";
         hpBar.SetHP(normalizedHp);
     }
+
+    public IEnumerator UpdatePlayerHP()
+    {
+        normalizedHp = (float)_player.CurrentHP / _player.MaxHp;
+        yield return hpBar.SetHpSmooth(normalizedHp);
+    }
+    public IEnumerator UpdateMonsterHP()
+    {
+        normalizedHp = (float)_monster.CurrentHP / _monster.MaxHp;
+        yield return hpBar.SetHpSmooth(normalizedHp);
+    }
+
+
 
 }

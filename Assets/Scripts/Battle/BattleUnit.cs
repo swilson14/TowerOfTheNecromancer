@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class BattleUnit : MonoBehaviour
 {
@@ -11,6 +12,16 @@ public class BattleUnit : MonoBehaviour
     public Player Player { get; set; }
     public Monster Monster { get; set; }
 
+    Image image;
+
+    Vector3 originalPosition;
+
+    private void Awake()
+    {
+        image = GetComponent<Image>();
+        originalPosition = image.transform.localPosition;
+    }
+
     public void Setup()
     {
         if (mBase != null)
@@ -18,14 +29,30 @@ public class BattleUnit : MonoBehaviour
             Monster = new Monster(mBase, level);
         }
         if (!isPlayer)
-        {           
-            GetComponent<Image>().sprite = Monster.monsterBase.FrontSprite;
+        {
+            image.sprite = Monster.monsterBase.FrontSprite;
         }
         else
         {
             Player = GameObject.Find("Player").GetComponent<PlayerController>().player;
         }
-
+        PlayEnterAnimation();
     }
+
+    public void PlayEnterAnimation()
+    {
+        if (isPlayer)
+        {
+            image.transform.localPosition = new Vector3(-500f, originalPosition.y);
+
+        }
+        else 
+        {
+            image.transform.localPosition = new Vector3(500f, originalPosition.y);
+        }
+
+        image.transform.DOLocalMoveX(originalPosition.x, 1f);
+    }
+
 
 }

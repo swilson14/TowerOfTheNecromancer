@@ -6,7 +6,11 @@ using UnityEngine.UI;
 public class BattleDialogBox : MonoBehaviour
 {
     [SerializeField] int lettersPerSecond;
+    [SerializeField] Color highlightedColor;
     [SerializeField] Text dialogText;
+
+    [SerializeField] GameObject actionSelector;
+    [SerializeField] List<Text> ActionTexts;
 
     public void SetDialog(string dialog)
     {
@@ -23,5 +27,33 @@ public class BattleDialogBox : MonoBehaviour
         }
 
     }
+
+    public void EnableDialogText(bool enabled)
+    {
+        dialogText.enabled = enabled;
+    }
+
+    public void EnableActionSelector(bool enabled)
+    {
+        actionSelector.SetActive(enabled);
+    }
+
+    public void UpdateActionSelection(int selectedAction)
+    {
+        for (int i=0; i<ActionTexts.Count; i++)
+        {
+            if (i == selectedAction)
+            {
+                ActionTexts[i].color = highlightedColor;
+            }
+            else 
+            {
+                ActionTexts[i].color = Color.black;
+            }
+        }
+    }
+
+
+
 
 }
