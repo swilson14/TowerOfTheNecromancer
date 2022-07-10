@@ -77,7 +77,7 @@ public class PlayerController : MonoBehaviour
 
         isMoving = false;
 
-        //CheckForEncounters();
+        CheckForEncounters();
     }
 
     public IEnumerator Teleport(Vector3 targetPos)
