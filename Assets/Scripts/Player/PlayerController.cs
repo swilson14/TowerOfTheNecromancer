@@ -8,8 +8,9 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
     public bool insideDungeon;
+    public LayerMask BossLayer;
 
-    public event Action OnEncounter;
+    public event Action<bool> OnEncounter;
 
     private bool isMoving;
     private Vector2 input;
@@ -76,7 +77,7 @@ public class PlayerController : MonoBehaviour
 
         isMoving = false;
 
-        CheckForEncounters();
+        //CheckForEncounters();
     }
 
     public IEnumerator Teleport(Vector3 targetPos)
@@ -95,14 +96,14 @@ public class PlayerController : MonoBehaviour
             if (UnityEngine.Random.Range(1, 101) <= 10)
             {
                 animator.SetBool("isMoving", false);
-                OnEncounter();
+                OnEncounter(false);
             }
         }
 
     }
     private bool IsWalkable(Vector3 targetPos)
     {
-        if (Physics2D.OverlapCircle(targetPos, 0.3f, solidObjectsLayer) != null)
+        if (Physics2D.OverlapCircle(targetPos, 0.2f, solidObjectsLayer) != null)
         {
             return false;
         }

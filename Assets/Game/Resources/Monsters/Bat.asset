@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e856b76d89b28d48bf3dc0cc56fa7f2, type: 3}
+  m_Name: Bat
+  m_EditorClassIdentifier: 
+  name: 
+  description: 
+  frontSprite: {fileID: -4793160474956716491, guid: 4b33a1cd03adc4c448a6f3a2edec2e31, type: 3}
+  type: 0
+  maxHp: 8
+  maxMp: 0
+  attack: 18
+  defense: 6
+  magicPower: 0
+  magicDefense: 6
+  speed: 20
+  isBoss: 0
+  expYield: 6
+  learnableSpells: []

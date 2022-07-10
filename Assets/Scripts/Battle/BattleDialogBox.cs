@@ -10,7 +10,7 @@ public class BattleDialogBox : MonoBehaviour
     [SerializeField] int lettersPerSecond;
     [SerializeField] Color highlightedColor;
     [SerializeField] TMP_Text dialogText;
-
+    
     [SerializeField] GameObject actionSelector;
     [SerializeField] List<TMP_Text> ActionTexts;
 
@@ -27,7 +27,6 @@ public class BattleDialogBox : MonoBehaviour
             dialogText.text += letter;
             yield return new WaitForSeconds(1f/lettersPerSecond);
         }
- 
     }
 
     public void EnableDialogText(bool enabled)

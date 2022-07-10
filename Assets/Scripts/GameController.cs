@@ -10,7 +10,8 @@ public enum GameState
 {
     Explore,
     Battle,
-    ScreenTransition
+    ScreenTransition,
+    WaitForDialog
 }
 
 public enum Floor
@@ -20,24 +21,13 @@ public enum Floor
     _2F,
     _3F,
     _4F,
-    _5F,
-    _6F,
-    _7F,
-    _8F,
-    _9F,
-    _10F,
-    _11F,
-    _12F,
-    _13F,
-    _14F,
-    _15F
 }
 
 
 
 public class GameController : MonoBehaviour
 {
-    GameState gameState;
+    public GameState gameState;
     public Floor floor;
     [SerializeField] PlayerController playerController;
     [SerializeField] BattleSystem battleSystem;
@@ -46,6 +36,10 @@ public class GameController : MonoBehaviour
     [SerializeField] GameObject blackoutSquare;
     [SerializeField] GameObject floorText;
     [SerializeField] List<EncounterTable> encounterTables;
+    [SerializeField] List<MonsterBase> bossMonsters;
+    [SerializeField] GameObject Boss;
+
+
     GameObject upstairs;
     GameObject downstairs;
 
@@ -106,11 +100,17 @@ public class GameController : MonoBehaviour
         {
             floorText.SetActive(true);
             sequence.Append(blackoutSquareImg.DOFade(255f, 0.5f));
-            if (floor != Floor.Basement)
+            if (floor != Floor.Basement && floor != Floor._4F)
             {
                 downstairs.SetActive(true);
             }
-            else 
+            else if (floor == Floor._4F)
+            {
+                downstairs.SetActive(false);
+                upstairs.SetActive(false);
+                Boss.SetActive(true);
+            }
+            else
             {
                 downstairs.SetActive(false);
             }
@@ -129,12 +129,20 @@ public class GameController : MonoBehaviour
         gameState = GameState.Explore;
     }
 
-    void StartBattle()
+    public void StartBattle(bool bossBattle)
     {
+        MonsterBase mBase = new MonsterBase();
         gameState = GameState.Battle;
         battleSystem.gameObject.SetActive(true);
         WorldCamera.enabled = false;
-        MonsterBase mBase = SelectMonsterBase(floor);
+        if (bossBattle)
+        {
+            mBase = SelectBossMonster(floor);
+        }
+        else
+        {
+            mBase = SelectMonsterBase(floor);
+        }
         battleSystem.StartBattle(mBase);
     }
 
@@ -159,6 +167,18 @@ public class GameController : MonoBehaviour
         }
         // Default case will be the first monster from the first table.
         return encounterTables[0].Monsters[0];       
+    }
+
+    private MonsterBase SelectBossMonster(Floor currentFloor)
+    {
+        switch (currentFloor)
+        {
+            case Floor._4F:
+                return bossMonsters[0];
+            default:
+                return bossMonsters[0];
+        }
+
     }
 
     void EndBattle(BattleResult battleResult)
