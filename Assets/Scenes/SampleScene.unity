@@ -1696,7 +1696,7 @@ Rigidbody2D:
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 986bfb24dd81eda4d96d9fc77eef55d5, type: 2}
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -4546,7 +4546,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.027953625, y: -0.2915436}
+  m_Offset: {x: -0.006934881, y: -0.1969595}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4557,7 +4557,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.647819, y: 3.882459}
+  m_Size: {x: 1.97522, y: 3.6932907}
   m_EdgeRadius: 0.01
 --- !u!50 &809510081
 Rigidbody2D:
@@ -5478,6 +5478,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1105764692}
   m_CullTransparentMesh: 1
+--- !u!1 &1110702396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1110702397}
+  m_Layer: 0
+  m_Name: MovePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1110702397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110702396}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1113335793}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1113335791
 GameObject:
   m_ObjectHideFlags: 0
@@ -5560,7 +5590,8 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.5, y: -0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 1110702397}
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5623,7 +5654,7 @@ Rigidbody2D:
   m_Material: {fileID: 6200000, guid: 986bfb24dd81eda4d96d9fc77eef55d5, type: 2}
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
   m_Constraints: 4
 --- !u!61 &1113335797
 BoxCollider2D:
@@ -6632,6 +6663,8 @@ MonoBehaviour:
   encounterTables:
   - {fileID: 11400000, guid: 56adada72f6c8a64ca38d4340467e2ca, type: 2}
   - {fileID: 11400000, guid: 98d4092ffd6e0c84a870b1f3e20567ac, type: 2}
+  - {fileID: 11400000, guid: be8bfd038bc0d874880e47e4be406710, type: 2}
+  - {fileID: 11400000, guid: dfdd332b10e78414f898f09386be4752, type: 2}
   bossMonsters:
   - {fileID: 11400000, guid: 679cbeda023e2b24ab84c8c7c9c05eb0, type: 2}
   Boss: {fileID: 809510075}
@@ -6967,7 +7000,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.013976574, y: -1.3697073}
+  m_Offset: {x: 0.009987712, y: -0.7226665}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -6978,7 +7011,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.6149707, y: 3.7394137}
+  m_Size: {x: 3.939524, y: 5.0334954}
   m_EdgeRadius: 0
 --- !u!114 &2093195806
 MonoBehaviour:

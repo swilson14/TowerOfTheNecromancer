@@ -74,7 +74,7 @@ public class GameController : MonoBehaviour
             floor = (Floor)FloorNumber;
             floorString = floor.ToString().Replace("_", "");
             floorText.GetComponent<TMP_Text>().text = floorString;
-            targetPosition = new Vector3(downstairs.transform.position.x, downstairs.transform.position.y + 1);
+            targetPosition = new Vector3(downstairs.transform.position.x, downstairs.transform.position.y + 1.3f);
             StartCoroutine(FloorBlackout(targetPosition,stairs));
         }
         else if (stairs == StairDirection.Downstairs)
@@ -86,7 +86,7 @@ public class GameController : MonoBehaviour
             }
             floorString = floor.ToString().Replace("_", "");
             floorText.GetComponent<TMP_Text>().text = floorString;
-            targetPosition = new Vector3(upstairs.transform.position.x, upstairs.transform.position.y - 1);
+            targetPosition = new Vector3(upstairs.transform.position.x, upstairs.transform.position.y - 1.3f);
             StartCoroutine(FloorBlackout(targetPosition, stairs));
         }
     }

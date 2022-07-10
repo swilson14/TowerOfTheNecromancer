@@ -71,7 +71,7 @@ public class BossTrigger : MonoBehaviour
         gameController.gameState = GameState.WaitForDialog;
         yield return TypeDialog("I see you managed to climb my tower");
         yield return new WaitForSeconds(0.5f);
-        yield return TypeDialog("I've been waiting for a long time for a worthy opponent");
+        yield return TypeDialog("I've been waiting a long time for a worthy opponent");
         yield return new WaitForSeconds(0.5f);
         yield return TypeDialog("Now you die!");
         yield return new WaitForSeconds(0.5f);
