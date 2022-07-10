@@ -17,11 +17,14 @@ MonoBehaviour:
   frontSprite: {fileID: 21300000, guid: db167a6f101d9074991d0c393046ca4b, type: 3}
   type: 2
   maxHp: 15
+  maxMp: 20
   attack: 2
   defense: 2
   magicPower: 10
   magicDefense: 8
   speed: 5
+  isBoss: 0
+  expYield: 50
   learnableSpells:
   - spellBase: {fileID: 11400000, guid: a59aab96842c1ab458fb4aa13da19af6, type: 2}
     level: 10

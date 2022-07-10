@@ -141,7 +141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!61 &15328740
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6271,6 +6271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 211e8dff525ef52448459f87e25673c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  floor: 0
   playerController: {fileID: 1113335794}
   battleSystem: {fileID: 830191343}
   WorldCamera: {fileID: 519420031}
@@ -6279,6 +6280,9 @@ MonoBehaviour:
   - {fileID: 15328743}
   blackoutSquare: {fileID: 1239399484}
   floorText: {fileID: 1635883441}
+  encounterTables:
+  - {fileID: 11400000, guid: 56adada72f6c8a64ca38d4340467e2ca, type: 2}
+  - {fileID: 11400000, guid: 98d4092ffd6e0c84a870b1f3e20567ac, type: 2}
 --- !u!4 &1963871709
 Transform:
   m_ObjectHideFlags: 0

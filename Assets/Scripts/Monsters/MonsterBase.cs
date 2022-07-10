@@ -64,7 +64,7 @@ public class MonsterBase : ScriptableObject
 
     public bool IsBoss
     {
-        get { return isBoss; }
+        get { return isBoss; } set { isBoss = value; } 
     }
 
     public string Description

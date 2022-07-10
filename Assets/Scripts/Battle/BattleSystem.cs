@@ -53,19 +53,12 @@ public class BattleSystem : MonoBehaviour
         ChooseFirstTurn();
     }
 
-    void ActionSelection()
+    IEnumerator ActionSelection()
     {       
-        StartCoroutine(dialogBox.TypeDialog("Choose an action"));
-        dialogBox.EnableActionSelector(true);
-        Timer timer = new Timer(1000);
-        timer.Elapsed += enablePlayerAction;
-        timer.AutoReset = false;
-        timer.Enabled = true;
-    }
-
-    private void enablePlayerAction(object sender, ElapsedEventArgs e)
-    {
+        yield return dialogBox.TypeDialog("Choose an action");
+        yield return new WaitForSeconds(1f);
         state = BattleState.ActionSelection;
+        dialogBox.EnableActionSelector(true);
     }
 
     IEnumerator PlayerAttack()
@@ -133,7 +126,7 @@ public class BattleSystem : MonoBehaviour
         }
         else
         {
-            ActionSelection();
+            StartCoroutine(ActionSelection());
         }
     }
 
@@ -184,7 +177,7 @@ public class BattleSystem : MonoBehaviour
     {
         if (playerUnit.Player.Speed >= enemyUnit.Monster.Speed)
         {
-            ActionSelection();
+            StartCoroutine(ActionSelection());
         }
         else 
         {
@@ -201,7 +194,7 @@ public class BattleSystem : MonoBehaviour
         if (isBossBattle)
         {
             yield return (dialogBox.TypeDialog("You can't run from this fight"));
-            ActionSelection();
+            yield return (ActionSelection());
             yield break;
         }
 

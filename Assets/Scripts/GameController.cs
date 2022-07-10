@@ -45,13 +45,13 @@ public class GameController : MonoBehaviour
     [SerializeField] List<FloorTransition> floorTransition;
     [SerializeField] GameObject blackoutSquare;
     [SerializeField] GameObject floorText;
-
-    [SerializeField] Dictionary<Floor, List<MonsterBase>> encounterTable;
-
+    [SerializeField] List<EncounterTable> encounterTables;
     GameObject upstairs;
     GameObject downstairs;
 
     int FloorNumber = 0;
+
+    
 
     // Start is called before the first frame update
     void Start()
@@ -106,6 +106,14 @@ public class GameController : MonoBehaviour
         {
             floorText.SetActive(true);
             sequence.Append(blackoutSquareImg.DOFade(255f, 0.5f));
+            if (floor != Floor.Basement)
+            {
+                downstairs.SetActive(true);
+            }
+            else 
+            {
+                downstairs.SetActive(false);
+            }
             yield return new WaitForSeconds(0.3f);
             playerController.gameObject.SetActive(false);
             yield return playerController.Teleport(targetPosition);
@@ -126,13 +134,31 @@ public class GameController : MonoBehaviour
         gameState = GameState.Battle;
         battleSystem.gameObject.SetActive(true);
         WorldCamera.enabled = false;
-        MonsterBase mBase = SelectMonsterBase();
+        MonsterBase mBase = SelectMonsterBase(floor);
         battleSystem.StartBattle(mBase);
     }
 
-    private MonsterBase SelectMonsterBase()
+    private MonsterBase SelectMonsterBase(Floor currentFloor)
     {
-        throw new NotImplementedException();
+        foreach (EncounterTable et in encounterTables)
+        {
+            
+            if (et._floor == currentFloor)
+            {
+                if (et.Monsters.Count == 1)
+                {
+                    return et.Monsters[0];
+                }
+                else 
+                {
+                    int SelectedMonsterIndex = UnityEngine.Random.Range(0, et.Monsters.Count);
+                    return et.Monsters[SelectedMonsterIndex];
+                }
+
+            }           
+        }
+        // Default case will be the first monster from the first table.
+        return encounterTables[0].Monsters[0];       
     }
 
     void EndBattle(BattleResult battleResult)
