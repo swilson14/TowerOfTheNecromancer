@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 using System;
+using UnityEngine.SceneManagement;
 
 public enum GameState
 {
@@ -38,7 +39,7 @@ public class GameController : MonoBehaviour
     [SerializeField] List<EncounterTable> encounterTables;
     [SerializeField] List<MonsterBase> bossMonsters;
     [SerializeField] GameObject Boss;
-
+    [SerializeField] int GameOverSceneIndex;
 
     GameObject upstairs;
     GameObject downstairs;
@@ -183,9 +184,17 @@ public class GameController : MonoBehaviour
 
     void EndBattle(BattleResult battleResult)
     {
-        gameState = GameState.Explore;
-        battleSystem.gameObject.SetActive(false);
-        WorldCamera.enabled = true;
+        if (battleResult != BattleResult.Defeat)
+        {
+            gameState = GameState.Explore;
+            battleSystem.gameObject.SetActive(false);
+            WorldCamera.enabled = true;
+        }
+        else
+        {
+            StartCoroutine(SwitchScene(GameOverSceneIndex));
+        }
+
     }
 
     // Update is called once per frame
@@ -200,4 +209,10 @@ public class GameController : MonoBehaviour
             battleSystem.HandleUpdate();
         }       
     }
+    public IEnumerator SwitchScene(int SceneToLoad)
+    {
+        yield return SceneManager.LoadSceneAsync(SceneToLoad);
+    }
+
+
 }

@@ -6668,6 +6668,7 @@ MonoBehaviour:
   bossMonsters:
   - {fileID: 11400000, guid: 679cbeda023e2b24ab84c8c7c9c05eb0, type: 2}
   Boss: {fileID: 809510075}
+  GameOverSceneIndex: 2
 --- !u!4 &1963871709
 Transform:
   m_ObjectHideFlags: 0

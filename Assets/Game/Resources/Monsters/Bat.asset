@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e856b76d89b28d48bf3dc0cc56fa7f2, type: 3}
   m_Name: Bat
   m_EditorClassIdentifier: 
-  name: 
+  name: Giant Bat
   description: 
   frontSprite: {fileID: -4793160474956716491, guid: 4b33a1cd03adc4c448a6f3a2edec2e31, type: 3}
   type: 0
-  maxHp: 8
+  maxHp: 7
   maxMp: 0
   attack: 18
-  defense: 6
+  defense: 5
   magicPower: 0
-  magicDefense: 6
+  magicDefense: 5
   speed: 20
   isBoss: 0
   expYield: 6
