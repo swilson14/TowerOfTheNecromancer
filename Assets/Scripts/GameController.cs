@@ -205,6 +205,12 @@ public class GameController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // slight hack to deal with inconsistent game state.
+        if (battleSystem.gameObject.activeInHierarchy == true)
+        {
+            gameState = GameState.Battle;
+        }
+
         if (gameState == GameState.Explore)
         {
             playerController.HandleUpdate();
