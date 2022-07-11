@@ -46,12 +46,15 @@ public class GameController : MonoBehaviour
 
     int FloorNumber = 0;
 
-    
+    private void Awake()
+    {
+        gameState = GameState.Explore;
+        floor = Floor.Basement;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        floor = Floor.Basement;
         var MoveUpstairs = floorTransition[0];
         var MoveDownstairs = floorTransition[1];
 
@@ -107,6 +110,7 @@ public class GameController : MonoBehaviour
             }
             else if (floor == Floor._4F)
             {
+                playerController.RandomEncounterActive = false;
                 downstairs.SetActive(false);
                 upstairs.SetActive(false);
                 Boss.SetActive(true);
@@ -126,16 +130,15 @@ public class GameController : MonoBehaviour
             sequence.Append(blackoutSquareImg.DOFade(0f, 0.5f));
             floorText.SetActive(false);
         }
-        yield return new WaitForSeconds(0.75f);
+        yield return new WaitForSeconds(0.9f);
+
         gameState = GameState.Explore;
     }
 
     public void StartBattle(bool bossBattle)
     {
-        MonsterBase mBase = new MonsterBase();
         gameState = GameState.Battle;
-        battleSystem.gameObject.SetActive(true);
-        WorldCamera.enabled = false;
+        MonsterBase mBase = new MonsterBase();
         if (bossBattle)
         {
             mBase = SelectBossMonster(floor);
@@ -144,6 +147,8 @@ public class GameController : MonoBehaviour
         {
             mBase = SelectMonsterBase(floor);
         }
+        battleSystem.gameObject.SetActive(true);
+        WorldCamera.enabled = false;
         battleSystem.StartBattle(mBase);
     }
 

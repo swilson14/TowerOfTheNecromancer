@@ -56,7 +56,7 @@ public class BattleSystem : MonoBehaviour
     IEnumerator ActionSelection()
     {       
         yield return dialogBox.TypeDialog("Choose an action");
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         state = BattleState.ActionSelection;
         dialogBox.EnableActionSelector(true);
     }
@@ -75,6 +75,7 @@ public class BattleSystem : MonoBehaviour
         if (isDead)
         {
             yield return dialogBox.TypeDialog($"Enemy {enemyUnit.Monster.monsterBase.Name} slain");
+            yield return new WaitForSeconds(0.3f);
             enemyUnit.PlayFaintAnimation();
 
             // Exp Gain

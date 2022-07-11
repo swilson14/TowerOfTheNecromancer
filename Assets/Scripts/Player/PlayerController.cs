@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
-    public bool insideDungeon;
+    public bool RandomEncounterActive;
     public LayerMask BossLayer;
 
     public event Action<bool> OnEncounter;
@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        RandomEncounterActive = true;
     }
 
 
@@ -91,7 +91,7 @@ public class PlayerController : MonoBehaviour
 
     private void CheckForEncounters()
     {
-        if (insideDungeon)
+        if (RandomEncounterActive)
         {
             if (UnityEngine.Random.Range(1, 101) <= 10)
             {
