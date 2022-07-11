@@ -97,12 +97,12 @@ public class BattleSystem : MonoBehaviour
             }
 
 
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(1.5f);
             OnBattleOver(BattleResult.Victory);
         }
         else 
         {
-            StartCoroutine(EnemyAttack());
+            yield return EnemyAttack();
         }
     }
 
@@ -126,7 +126,7 @@ public class BattleSystem : MonoBehaviour
         }
         else
         {
-            StartCoroutine(ActionSelection());
+            yield return ActionSelection();
         }
     }
 
