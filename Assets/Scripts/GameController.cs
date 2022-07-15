@@ -12,7 +12,8 @@ public enum GameState
     Explore,
     Battle,
     ScreenTransition,
-    WaitForDialog
+    WaitForDialog,
+    OverworldMenu
 }
 
 public enum Floor
@@ -40,6 +41,7 @@ public class GameController : MonoBehaviour
     [SerializeField] List<MonsterBase> bossMonsters;
     [SerializeField] GameObject Boss;
     [SerializeField] int GameOverSceneIndex;
+    [SerializeField] menuController _menuController;
 
     GameObject upstairs;
     GameObject downstairs;
@@ -213,12 +215,22 @@ public class GameController : MonoBehaviour
 
         if (gameState == GameState.Explore)
         {
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                gameState = GameState.OverworldMenu;
+                _menuController.gameObject.SetActive(true);
+            }
+
             playerController.HandleUpdate();
         }
         else if (gameState == GameState.Battle)
         {
             battleSystem.HandleUpdate();
-        }       
+        }
+        else if (gameState == GameState.OverworldMenu)
+        {
+            _menuController.HandleUpdate();
+        }
     }
     public IEnumerator SwitchScene(int SceneToLoad)
     {
