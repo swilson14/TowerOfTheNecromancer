@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class TitleSceneSwitch : MonoBehaviour
 {
-    [SerializeField] int OverworldSceneIndex;
+    [SerializeField] int PrologueSceneIndex;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,7 +19,7 @@ public class TitleSceneSwitch : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            StartCoroutine(SwitchScene(OverworldSceneIndex));
+            StartCoroutine(SwitchScene(PrologueSceneIndex));
         }
     }
 
