@@ -140,7 +140,7 @@ public class GameController : MonoBehaviour
     public void StartBattle(bool bossBattle)
     {
         gameState = GameState.Battle;
-        MonsterBase mBase = new MonsterBase();
+        MonsterBase mBase = (MonsterBase)ScriptableObject.CreateInstance("MonsterBase");
         if (bossBattle)
         {
             mBase = SelectBossMonster(floor);

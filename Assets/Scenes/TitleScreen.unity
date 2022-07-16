@@ -447,7 +447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31de30f63bf12944c8cc40788e8cf297, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OverworldSceneIndex: 1
+  PrologueSceneIndex: 1
 --- !u!1 &812398279
 GameObject:
   m_ObjectHideFlags: 0

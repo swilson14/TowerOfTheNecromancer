@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e856b76d89b28d48bf3dc0cc56fa7f2, type: 3}
   m_Name: Bat
   m_EditorClassIdentifier: 
-  name: Giant Bat
+  monsterName: Bat
   description: 
   frontSprite: {fileID: -4793160474956716491, guid: 4b33a1cd03adc4c448a6f3a2edec2e31, type: 3}
   type: 0

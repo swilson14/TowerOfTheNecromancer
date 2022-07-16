@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e856b76d89b28d48bf3dc0cc56fa7f2, type: 3}
   m_Name: Zombie
   m_EditorClassIdentifier: 
-  name: Zombie
+  monsterName: Zombie
   description: 
   frontSprite: {fileID: 21300000, guid: d20346f52dc62d44c881388dce0ed01a, type: 3}
   type: 0

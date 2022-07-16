@@ -29,7 +29,7 @@ public class LearnableSpell
 [CreateAssetMenu(fileName = "Monster", menuName = "Monster/Create new monster")]
 public class MonsterBase : ScriptableObject
 {
-    [SerializeField] string name;
+    [SerializeField] string monsterName;
 
     [TextArea]
     [SerializeField] string description;
@@ -54,7 +54,7 @@ public class MonsterBase : ScriptableObject
 
     public string Name 
     {
-        get { return name; }
+        get { return monsterName; }
     }
 
     public int ExpYield
