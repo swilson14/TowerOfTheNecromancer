@@ -37,7 +37,7 @@ public class PrologueScreen : MonoBehaviour
         PrologueLine2.DOFade(0, 2f);
         yield return TypeDialog("The sound of chilling laughter rings in your ears and suddenly everything goes black", PrologueLine3);
         PrologueLine3.DOFade(0, 2f);
-
+        yield return new WaitForSeconds(0.5f);
         StartCoroutine(SwitchScene(OverworldSceneIndex));
 
     }
