@@ -6,7 +6,7 @@ using TMPro;
 
 enum MenuState
 {
-    Selection,
+    MenuSelection,
     Items,
     Status
 }
@@ -15,28 +15,31 @@ public class menuController : MonoBehaviour
 {
     int currentMenuSelection;
 
-    [SerializeField] List<TMP_Text> menuTexts;
+    [SerializeField] List<TMP_Text> parentMenuTexts;
     [SerializeField] Color highlightedColor;
+    [SerializeField] InventoryDisplay inventoryDisplay;
 
     MenuState menuState;
 
+    public event Action onMenuClose;
 
     public void Awake()
     {
         currentMenuSelection = 0;
-        menuState = MenuState.Selection;      
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-
+        menuState = MenuState.MenuSelection;
     }
 
     // Update is called once per frame
     public void HandleUpdate()
     {
-        handleMenuSelection();
+        if (menuState == MenuState.MenuSelection)
+        {
+            handleMenuSelection();
+        }
+        else if (menuState == MenuState.Items)
+        {
+            handleItemMenu();
+        }       
     }
 
     private void handleMenuSelection()
@@ -55,13 +58,14 @@ public class menuController : MonoBehaviour
                 currentMenuSelection--;
             }
         }
-        UpdateMenuSelection(currentMenuSelection);
+        UpdateMenuSelection(currentMenuSelection, parentMenuTexts);
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
             if (currentMenuSelection == 0)
             {
-                Debug.Log("Items!");
+                inventoryDisplay.gameObject.SetActive(true);
+                menuState = MenuState.Items;
             }
             else if (currentMenuSelection == 1)
             {
@@ -69,9 +73,29 @@ public class menuController : MonoBehaviour
             }
         }
 
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.X) )
+        {
+            onMenuClose();
+        }
     }
 
-    private void UpdateMenuSelection(int currentSelection)
+    private void handleItemMenu()
+    {
+        inventoryDisplay.HandleItemSelection();
+
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            Debug.Log("Use item");
+        }
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            inventoryDisplay.gameObject.SetActive(false);
+            menuState = MenuState.MenuSelection;
+        }
+    }
+
+
+    private void UpdateMenuSelection(int currentSelection, List<TMP_Text> menuTexts)
     {
 
         for (int i = 0; i < menuTexts.Count; i++)

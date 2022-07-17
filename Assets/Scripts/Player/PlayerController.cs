@@ -5,25 +5,27 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] string playerName;
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
     public bool RandomEncounterActive;
     public LayerMask BossLayer;
+    public Dictionary<ItemBase, int> PlayerInventory; 
 
     public event Action<bool> OnEncounter;
 
     private bool isMoving;
     private Vector2 input;
     private Animator animator;
-
     public Player player;
-    [SerializeField] string playerName;
-
+    
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
         player = new Player(playerName);
+        PlayerInventory = new Dictionary<ItemBase, int>();
+ 
     }
 
     // Start is called before the first frame update

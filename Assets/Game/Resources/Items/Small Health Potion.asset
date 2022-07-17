@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0adb1e95c63054b94475f7428f8468, type: 3}
+  m_Name: Small Health Potion
+  m_EditorClassIdentifier: 
+  itemName: Small Health Potion
+  itemDescription: Heals you for 10 HP
+  healAmount: 10
+  attack: 0
+  defense: 0
+  magicPower: 0
+  magicDefense: 0
+  imageSprite: {fileID: -8419157238138717284, guid: bcbb9ec2d463db740b9cfc6fee38a512, type: 3}

@@ -67,6 +67,7 @@ public class GameController : MonoBehaviour
         battleSystem.OnBattleOver += EndBattle;
         MoveUpstairs.ChangeFloor += NextFloor;
         MoveDownstairs.ChangeFloor += NextFloor;
+        _menuController.onMenuClose += CloseMenu;
     }
 
     void NextFloor(StairDirection stairs)
@@ -153,6 +154,14 @@ public class GameController : MonoBehaviour
         WorldCamera.enabled = false;
         battleSystem.StartBattle(mBase);
     }
+
+    public void CloseMenu()
+    {
+        _menuController.gameObject.SetActive(false);
+        gameState = GameState.Explore;
+
+    }
+
 
     private MonsterBase SelectMonsterBase(Floor currentFloor)
     {
