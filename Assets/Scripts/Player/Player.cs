@@ -94,6 +94,12 @@ public class Player
         return false;
     }
 
+    public void recoverHP(int amount)
+    {
+        CurrentHP = Mathf.Clamp(CurrentHP + amount,0,MaxHp);
+    }
+
+
     public bool CheckForLevelUp()
     {
         if (currentExp >= GetExpForLevel(Level+1))

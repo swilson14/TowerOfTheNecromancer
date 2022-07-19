@@ -25,6 +25,8 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         player = new Player(playerName);
         PlayerInventory = new Dictionary<ItemBase, int>();
+        
+        PlayerInventory.Add((ItemBase)Resources.Load("Items\\Small Health Potion"),5);
  
     }
 
