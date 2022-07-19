@@ -5,14 +5,6 @@ using TMPro;
 using System;
 using UnityEngine.UI;
 
-enum InventoryState
-{
-    Normal,
-    Busy,
-    AreYouSure
-
-}
-
 public class InventoryDisplay : MonoBehaviour
 {
     [SerializeField] Color highlightedColor;
@@ -21,9 +13,7 @@ public class InventoryDisplay : MonoBehaviour
     [SerializeField] TMP_Text CurrentItemDescription;
     [SerializeField] GameObject ItemUI;
     [SerializeField] GameObject ItemList;
-    [SerializeField] GameObject InventoryDialogBox;
-    [SerializeField] TMP_Text InventoryDialogText;
-    [SerializeField] List<TMP_Text> YesNoOptions;
+
 
     bool canUseItem;
 
@@ -32,7 +22,6 @@ public class InventoryDisplay : MonoBehaviour
     List<TMP_Text> itemMenuTexts;
     RectTransform ItemUIRectTransform;
     RectTransform ItemListRect;
-    InventoryState inventoryState;
 
     const int ItemsInViewport = 6;
     
@@ -47,7 +36,6 @@ public class InventoryDisplay : MonoBehaviour
         LoadPlayerInventory();
         ItemUIRectTransform = ItemUI.GetComponent<RectTransform>();
         ItemListRect = ItemList.GetComponent<RectTransform>();
-        inventoryState = InventoryState.Normal;
     }
 
     
@@ -92,7 +80,7 @@ public class InventoryDisplay : MonoBehaviour
         itemUI.transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[item].ToString();
     }
 
-    public void HandleItemSelection()
+    public ItemBase HandleItemSelection()
     {
         ItemBase selectedItemBase = new ItemBase();
 
@@ -101,97 +89,21 @@ public class InventoryDisplay : MonoBehaviour
             selectedItemBase = UpdateItemSelection(currentItemSelection, itemMenuTexts);
         }
 
-        if (Input.GetKeyDown(KeyCode.DownArrow) && inventoryState == InventoryState.Normal && itemMenuTexts.Count > 1)
+        if (Input.GetKeyDown(KeyCode.DownArrow) && itemMenuTexts.Count > 1)
         {
             if (currentItemSelection < 1)
             {
                 currentItemSelection++;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.UpArrow) && inventoryState == InventoryState.Normal)
+        else if (Input.GetKeyDown(KeyCode.UpArrow))
         {
             if (currentItemSelection > 0)
             {
                 currentItemSelection--;
             }
         }
-       
-
-
-        if (Input.GetKeyDown(KeyCode.Z) && inventoryState == InventoryState.Normal)
-        {
-            if (selectedItemBase.GetType() == typeof(HealingItem))
-            {
-                InventoryDialogBox.SetActive(true);
-                inventoryState = InventoryState.AreYouSure;
-                InventoryDialogText.text = "Are you sure you wish to use that item?";
-                
-            }
-            else
-            {
-                InventoryDialogBox.SetActive(true);
-                inventoryState = InventoryState.Busy;
-                InventoryDialogText.text = "Item cannot be used right now!";
-                if (Input.GetKeyDown(KeyCode.Z) || Input.GetKeyDown(KeyCode.X))
-                {
-                    InventoryDialogBox.SetActive(false);
-                    inventoryState = InventoryState.Normal;
-                }
-            }
-        }
-
-        if (inventoryState == InventoryState.AreYouSure)
-        {
-            handleConfirmation();
-        }
-
-    }
-
-    void handleConfirmation()
-    {       
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            if (confirmSelection < 1)
-            {
-                confirmSelection++;
-            }
-        }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            if (confirmSelection > 0)
-            {
-                confirmSelection--;
-            }
-        }
-
-        for (int i = 0; i < YesNoOptions.Count; i++)
-        {
-            if (i == confirmSelection)
-            {
-                YesNoOptions[i].color = highlightedColor;
-            }
-            else
-            {
-                YesNoOptions[i].color = Color.black;
-            }
-        }
- 
-        if (Input.GetKeyDown(KeyCode.Z))
-        {
-            if (confirmSelection == 0)
-            {
-                // Use Item
-               InventoryDialogText.text = "You used item";
-            }
-            else
-            {
-                inventoryState = InventoryState.Normal;
-                InventoryDialogBox.SetActive(false);               
-            }
-            
-        }
-
-
+        return selectedItemBase;
     }
 
     private ItemBase UpdateItemSelection(int currentSelection, List<TMP_Text> menuTexts)

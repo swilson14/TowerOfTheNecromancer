@@ -7804,11 +7804,6 @@ MonoBehaviour:
   CurrentItemDescription: {fileID: 265860190}
   ItemUI: {fileID: 732184795}
   ItemList: {fileID: 1628663406}
-  InventoryDialogBox: {fileID: 229004524}
-  InventoryDialogText: {fileID: 1251081840}
-  YesNoOptions:
-  - {fileID: 178271803}
-  - {fileID: 698644211}
 --- !u!1 &1498017157
 GameObject:
   m_ObjectHideFlags: 0
@@ -8271,6 +8266,11 @@ MonoBehaviour:
   - {fileID: 1448786375}
   highlightedColor: {r: 0.1254902, g: 0.3137255, b: 0.9254902, a: 1}
   inventoryDisplay: {fileID: 1475784583}
+  InventoryDialogBox: {fileID: 229004524}
+  InventoryDialogText: {fileID: 1251081840}
+  YesNoOptions:
+  - {fileID: 178271803}
+  - {fileID: 698644211}
 --- !u!1 &1693201943
 GameObject:
   m_ObjectHideFlags: 0

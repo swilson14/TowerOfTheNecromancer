@@ -8,7 +8,9 @@ enum MenuState
 {
     MenuSelection,
     Items,
-    Status
+    Status,
+    UseItem,
+    AreYouSure
 }
 
 public class menuController : MonoBehaviour
@@ -18,6 +20,9 @@ public class menuController : MonoBehaviour
     [SerializeField] List<TMP_Text> parentMenuTexts;
     [SerializeField] Color highlightedColor;
     [SerializeField] InventoryDisplay inventoryDisplay;
+    [SerializeField] GameObject InventoryDialogBox;
+    [SerializeField] TMP_Text InventoryDialogText;
+    [SerializeField] List<TMP_Text> YesNoOptions;
 
     MenuState menuState;
 
@@ -81,7 +86,7 @@ public class menuController : MonoBehaviour
 
     private void handleItemMenu()
     {
-        inventoryDisplay.HandleItemSelection();
+        ItemBase currentItem = inventoryDisplay.HandleItemSelection();
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
