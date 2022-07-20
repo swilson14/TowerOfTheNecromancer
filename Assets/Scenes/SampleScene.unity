@@ -8271,6 +8271,7 @@ MonoBehaviour:
   YesNoOptions:
   - {fileID: 178271803}
   - {fileID: 698644211}
+  playerController: {fileID: 1113335794}
 --- !u!1 &1693201943
 GameObject:
   m_ObjectHideFlags: 0

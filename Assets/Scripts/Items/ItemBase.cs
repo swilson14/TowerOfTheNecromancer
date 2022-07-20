@@ -31,9 +31,11 @@ public class ItemBase : ScriptableObject
         get { return imageSprite; }       
     }
 
-    public virtual bool Use(Player player)
+    public virtual bool Use(PlayerController player)
     {
         return false;
     }
+
+
 
 }

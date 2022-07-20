@@ -14,84 +14,100 @@ public class InventoryDisplay : MonoBehaviour
     [SerializeField] GameObject ItemUI;
     [SerializeField] GameObject ItemList;
 
-
-    bool canUseItem;
-
-    int confirmSelection;
     int currentItemSelection;
-    List<TMP_Text> itemMenuTexts;
+    List<GameObject> itemMenuSlots;
     RectTransform ItemUIRectTransform;
     RectTransform ItemListRect;
 
     const int ItemsInViewport = 6;
-    
 
-    public float ItemUIHeight => ItemUIRectTransform.rect.height;
+
+    public float ItemUIHeight;
 
     public void Awake()
     {
+        itemMenuSlots = new List<GameObject>();
         currentItemSelection = 0;
-        confirmSelection = 0;
-        bool canUseItem = false;
         LoadPlayerInventory();
         ItemUIRectTransform = ItemUI.GetComponent<RectTransform>();
         ItemListRect = ItemList.GetComponent<RectTransform>();
+        ItemUIHeight = ItemUIRectTransform.rect.height;
     }
 
-    
-
-    private void LoadPlayerInventory()
+    public void LoadPlayerInventory()
     {
-
-        itemMenuTexts = new List<TMP_Text>();
-        if (player.PlayerInventory.Count > 0)
+        
+        if (player.PlayerInventory.Count > 0 && itemMenuSlots.Count == 0)
         {
             int invCount = 0;
-            foreach (var item in player.PlayerInventory)
+            for (int i = 0; i < player.PlayerInventory.Count; i++)
             {
                 if (invCount == 0)
                 {
-                    SetItemText(ItemUI, item.Key);
-                    itemMenuTexts.Add(ItemUI.transform.Find("ItemName").GetComponent<TMP_Text>());
+                    ItemUI.transform.Find("ItemName").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Item.Name;
+                    ItemUI.transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Quantity.ToString();
+                    itemMenuSlots.Add(ItemUI);
                 }
                 else
                 {
                     GameObject go = GameObject.Instantiate(ItemUI, ItemUI.transform.parent);
-                    SetItemText(go, item.Key);
-                    itemMenuTexts.Add(go.transform.Find("ItemName").GetComponent<TMP_Text>());
+                    go.transform.Find("ItemName").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Item.Name;
+                    go.transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Quantity.ToString();
+                    itemMenuSlots.Add(go);
                 }
                 invCount++;
             }
         }
-        else 
+        else if (player.PlayerInventory.Count > 0 && itemMenuSlots.Count > 0 && player.PlayerInventory.Count == itemMenuSlots.Count)
+        {
+            // refresh existing inventory
+            for (int i = 0; i < player.PlayerInventory.Count; i++)
+            {
+                itemMenuSlots[i].transform.Find("ItemName").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Item.Name;
+                itemMenuSlots[i].transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Quantity.ToString();
+            }
+        }
+        else if (player.PlayerInventory.Count > 0 && itemMenuSlots.Count > 0 && player.PlayerInventory.Count != itemMenuSlots.Count)
+        {
+            // Player has a different number of item slots than last refresh
+
+            // Reset current item selection.
+            currentItemSelection = 0;
+
+            for (int i = 1; i < itemMenuSlots.Count; i++ )
+            {
+                GameObject.Destroy(itemMenuSlots[i].gameObject);
+            }
+            itemMenuSlots.RemoveAll(item => item == null);
+
+            while (player.PlayerInventory.Count > itemMenuSlots.Count)
+            {
+                GameObject go = GameObject.Instantiate(ItemUI, ItemUI.transform.parent);
+                itemMenuSlots.Add(go);
+            }
+
+            for (int i = 0; i < player.PlayerInventory.Count; i++)
+            {
+                itemMenuSlots[i].transform.Find("ItemName").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Item.Name;
+                itemMenuSlots[i].transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[i].Quantity.ToString();
+            }
+        }
+
+        else
         {
             ItemUI.transform.Find("ItemName").GetComponent<TMP_Text>().text = "You have no items!";
             ItemUI.transform.Find("ItemCount").GetComponent<TMP_Text>().text = "";
             CurrentItemIcon.SetActive(false);
             CurrentItemDescription.text = "";
-
         }
     }
 
-
-    private void SetItemText(GameObject itemUI, ItemBase item)
+    public int HandleItemSelection()
     {
-        itemUI.transform.Find("ItemName").GetComponent<TMP_Text>().text = item.Name;
-        itemUI.transform.Find("ItemCount").GetComponent<TMP_Text>().text = player.PlayerInventory[item].ToString();
-    }
 
-    public ItemBase HandleItemSelection()
-    {
-        ItemBase selectedItemBase = new ItemBase();
-
-        if (ItemUI.transform.Find("ItemName").GetComponent<TMP_Text>().text != "You have no items!")
+        if (Input.GetKeyDown(KeyCode.DownArrow) && player.PlayerInventory.Count  > 1)
         {
-            selectedItemBase = UpdateItemSelection(currentItemSelection, itemMenuTexts);
-        }
-
-        if (Input.GetKeyDown(KeyCode.DownArrow) && itemMenuTexts.Count > 1)
-        {
-            if (currentItemSelection < 1)
+            if (currentItemSelection < player.PlayerInventory.Count-1)
             {
                 currentItemSelection++;
             }
@@ -103,31 +119,40 @@ public class InventoryDisplay : MonoBehaviour
                 currentItemSelection--;
             }
         }
-        return selectedItemBase;
+
+        if (player.PlayerInventory.Count > 0)
+        {
+            UpdateItemSelection(currentItemSelection, itemMenuSlots);
+
+            return currentItemSelection;
+        }
+        else
+        {
+            return -1;
+        }
+
     }
 
-    private ItemBase UpdateItemSelection(int currentSelection, List<TMP_Text> menuTexts)
+    private void UpdateItemSelection(int currentSelection, List<GameObject> menuSlots)
     {
-        var currentItem = new ItemBase();
+        ItemBase currentItem;
 
-        for (int i = 0; i < menuTexts.Count; i++)
+        for (int i = 0; i < player.PlayerInventory.Count; i++)
         {
             if (i == currentSelection)
             {
-                menuTexts[i].color = highlightedColor;
-                // Load the name and icon from scriptable objects.
-                currentItem = ((ItemBase)Resources.Load("Items\\" + menuTexts[i].text));
+                menuSlots[i].transform.Find("ItemName").GetComponent<TMP_Text>().color = highlightedColor;
+                // Load the name and icon from Player Inventory
+                currentItem = player.PlayerInventory[i].Item;
                 CurrentItemDescription.text = currentItem.Description;
                 CurrentItemIcon.GetComponent<Image>().sprite = currentItem.ImageSprite;
             }
             else
             {
-                menuTexts[i].color = Color.black;
+                menuSlots[i].transform.Find("ItemName").GetComponent<TMP_Text>().color = Color.black;
             }
-        }
-        
+        }      
         handleScrolling();
-        return currentItem;
     }
 
     void handleScrolling()

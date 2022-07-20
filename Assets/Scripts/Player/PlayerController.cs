@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     public LayerMask solidObjectsLayer;
     public bool RandomEncounterActive;
     public LayerMask BossLayer;
-    public Dictionary<ItemBase, int> PlayerInventory; 
+    public List<ItemSlot> PlayerInventory; 
 
     public event Action<bool> OnEncounter;
 
@@ -24,10 +24,17 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         player = new Player(playerName);
-        PlayerInventory = new Dictionary<ItemBase, int>();
-        
-        PlayerInventory.Add((ItemBase)Resources.Load("Items\\Small Health Potion"),5);
- 
+        ItemSlot slot = new ItemSlot();
+        ItemSlot slot2 = new ItemSlot();
+        slot.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
+        slot.Quantity = 999;
+        slot2.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
+        slot2.Quantity = 1;
+
+        PlayerInventory = new List<ItemSlot>();
+        PlayerInventory.Add(slot);
+        PlayerInventory.Add(slot2);
+
     }
 
     // Start is called before the first frame update

@@ -11,15 +11,15 @@ public class HealingItem : ItemBase
     [Header("MP")]
     [SerializeField] int MPAmount;
 
-    public override bool Use(Player player)
+    public override bool Use(PlayerController pc)
     {
         if (HPAmount > 0)
         {
-            if (player.CurrentHP == player.MaxHp)
+            if (pc.player.CurrentHP == pc.player.MaxHp)
             {
                 return false;
             }
-            player.recoverHP(HPAmount);           
+            pc.player.recoverHP(HPAmount);
         }
         return true;
     }
