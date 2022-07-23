@@ -42,6 +42,14 @@ public class GameController : MonoBehaviour
     [SerializeField] GameObject Boss;
     [SerializeField] int GameOverSceneIndex;
     [SerializeField] menuController _menuController;
+    [SerializeField] Switch _Switch;
+
+    bool haveVisitedFloor1;
+    bool haveVisitedFloor2;
+    bool haveVisitedFloor3;
+    bool haveVisitedFloor4;
+
+    List<bool> FloorsVisited = new List<bool>();
 
     GameObject upstairs;
     GameObject downstairs;
@@ -50,6 +58,11 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
+        haveVisitedFloor1 = false;
+        haveVisitedFloor2 = false;
+        haveVisitedFloor3 = false;
+        haveVisitedFloor4 = false;
+
         gameState = GameState.Explore;
         floor = Floor.Basement;
 
@@ -108,22 +121,26 @@ public class GameController : MonoBehaviour
         var sequence = DOTween.Sequence();
         if (fadeToBlack)
         {
+            _Switch.currentFloor = floor;
             floorText.SetActive(true);
             sequence.Append(blackoutSquareImg.DOFade(255f, 0.5f));
             if (floor != Floor.Basement && floor != Floor._4F)
             {
                 downstairs.SetActive(true);
+                _Switch.ResetSwitch();
             }
             else if (floor == Floor._4F)
             {
                 playerController.RandomEncounterActive = false;
                 downstairs.SetActive(false);
                 upstairs.SetActive(false);
+                _Switch.gameObject.SetActive(false);
                 Boss.SetActive(true);
             }
             else
             {
                 downstairs.SetActive(false);
+                _Switch.ResetSwitch();
             }
             yield return new WaitForSeconds(0.3f);
             playerController.gameObject.SetActive(false);
