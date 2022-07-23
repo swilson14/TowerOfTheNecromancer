@@ -97,16 +97,17 @@ public class menuController : MonoBehaviour
     private void handleItemMenu()
     {
         currentItemSlotIndex = inventoryDisplay.HandleItemSelection();
-        currentItemSlot = playerController.PlayerInventory[currentItemSlotIndex];
-
+        if (currentItemSlotIndex >= 0)
+        {
+            currentItemSlot = playerController.PlayerInventory[currentItemSlotIndex];
+        }
         if (Input.GetKeyDown(KeyCode.Z))
         {
             YesNoOptions[0].gameObject.SetActive(true);
             YesNoOptions[1].gameObject.SetActive(true);
             InventoryDialogBox.SetActive(true);
             InventoryDialogText.text = "Are you sure you wish to use that item?";
-            menuState = MenuState.AreYouSure;
-            
+            menuState = MenuState.AreYouSure;            
         }
 
         if (Input.GetKeyDown(KeyCode.X))

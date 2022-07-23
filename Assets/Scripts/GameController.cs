@@ -44,11 +44,6 @@ public class GameController : MonoBehaviour
     [SerializeField] menuController _menuController;
     [SerializeField] Switch _Switch;
 
-    bool haveVisitedFloor1;
-    bool haveVisitedFloor2;
-    bool haveVisitedFloor3;
-    bool haveVisitedFloor4;
-
     List<bool> FloorsVisited = new List<bool>();
 
     GameObject upstairs;
@@ -58,11 +53,6 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
-        haveVisitedFloor1 = false;
-        haveVisitedFloor2 = false;
-        haveVisitedFloor3 = false;
-        haveVisitedFloor4 = false;
-
         gameState = GameState.Explore;
         floor = Floor.Basement;
 

@@ -128,6 +128,7 @@ public class InventoryDisplay : MonoBehaviour
         }
         else
         {
+            itemMenuSlots[0].transform.Find("ItemName").GetComponent<TMP_Text>().color = Color.black;
             return -1;
         }
 
