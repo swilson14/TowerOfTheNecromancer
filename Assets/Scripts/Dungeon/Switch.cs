@@ -58,8 +58,10 @@ public class Switch : MonoBehaviour
         }
     }
 
-    public void ResetSwitch()
+    public bool ResetSwitch()
     {
+        bool upstairsActive = true;
+
         FloorSwitch floorSwitch = floorSwitches.Find(s => s.Floor.Equals(currentFloor));
         SwitchUsed = floorSwitch.Used;
         
@@ -74,6 +76,7 @@ public class Switch : MonoBehaviour
         if (!SwitchUsed)
         {
             image.sprite = UnusedSwitch;
+            upstairsActive = false;
         }
         else 
         {
@@ -81,6 +84,7 @@ public class Switch : MonoBehaviour
         }
         gameObject.transform.position = floorSwitch.Position;
         floorSwitch.FloorVisited = true;
+        return upstairsActive;
     }
 
 

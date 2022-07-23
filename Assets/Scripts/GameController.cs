@@ -124,10 +124,12 @@ public class GameController : MonoBehaviour
             _Switch.currentFloor = floor;
             floorText.SetActive(true);
             sequence.Append(blackoutSquareImg.DOFade(255f, 0.5f));
+
             if (floor != Floor.Basement && floor != Floor._4F)
             {
                 downstairs.SetActive(true);
-                _Switch.ResetSwitch();
+                // Reset switch and check if Upstairs should be active
+                upstairs.SetActive(_Switch.ResetSwitch());
             }
             else if (floor == Floor._4F)
             {
@@ -141,7 +143,9 @@ public class GameController : MonoBehaviour
             {
                 downstairs.SetActive(false);
                 _Switch.ResetSwitch();
+                upstairs.SetActive(true);
             }
+
             yield return new WaitForSeconds(0.3f);
             playerController.gameObject.SetActive(false);
             yield return playerController.Teleport(targetPosition);
