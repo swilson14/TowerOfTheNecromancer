@@ -7804,6 +7804,7 @@ MonoBehaviour:
   CurrentItemDescription: {fileID: 265860190}
   ItemUI: {fileID: 732184795}
   ItemList: {fileID: 1628663406}
+  ItemUIHeight: 0
 --- !u!1 &1498017157
 GameObject:
   m_ObjectHideFlags: 0
@@ -8688,7 +8689,7 @@ MonoBehaviour:
   bossMonsters:
   - {fileID: 11400000, guid: 679cbeda023e2b24ab84c8c7c9c05eb0, type: 2}
   Boss: {fileID: 809510075}
-  GameOverSceneIndex: 2
+  GameOverSceneIndex: 3
   _menuController: {fileID: 1691338371}
 --- !u!4 &1963871709
 Transform:
