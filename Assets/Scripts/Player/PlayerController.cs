@@ -27,13 +27,9 @@ public class PlayerController : MonoBehaviour
         ItemSlot slot = new ItemSlot();
         ItemSlot slot2 = new ItemSlot();
         slot.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
-        slot.Quantity = 999;
-        slot2.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
-        slot2.Quantity = 1;
-
+        slot.Quantity = 1;
         PlayerInventory = new List<ItemSlot>();
         PlayerInventory.Add(slot);
-        PlayerInventory.Add(slot2);
 
     }
 
