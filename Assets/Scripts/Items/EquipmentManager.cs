@@ -7,7 +7,7 @@ public class EquipmentManager : MonoBehaviour
 {
     public Equipment[] currentEquipment;
 
-    private void Start()
+    private void Awake()
     {
         int numSlots = Enum.GetValues(typeof(EquipmentSlot)).Length;
         currentEquipment = new Equipment[numSlots];

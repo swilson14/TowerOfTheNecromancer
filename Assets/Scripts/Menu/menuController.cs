@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-enum MenuState
+public enum MenuState
 {
     MenuSelection,
     Items,
@@ -24,11 +24,12 @@ public class menuController : MonoBehaviour
     [SerializeField] TMP_Text InventoryDialogText;
     [SerializeField] List<TMP_Text> YesNoOptions;
     [SerializeField] PlayerController playerController;
+    [SerializeField] StatusScreen statusScreen;
 
     ItemSlot currentItemSlot;
     int currentItemSlotIndex;
 
-    MenuState menuState;
+    public MenuState menuState;
 
     public event Action onMenuClose;
 
@@ -53,8 +54,21 @@ public class menuController : MonoBehaviour
             case MenuState.AreYouSure:
                 handleAreYouSure();
                 break;
+            case MenuState.Status:
+                handleStatusScreen();
+                break;
+
         }
 
+    }
+
+    private void handleStatusScreen()
+    {
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            statusScreen.gameObject.SetActive(false);
+            menuState = MenuState.MenuSelection;
+        }
     }
 
     private void handleMenuSelection()
@@ -83,8 +97,10 @@ public class menuController : MonoBehaviour
                 menuState = MenuState.Items;
             }
             else if (currentMenuSelection == 1)
-            {
-                Debug.Log("Status!");
+            {               
+                statusScreen.gameObject.SetActive(true);
+                statusScreen.UpdateDisplay(playerController);
+                menuState = MenuState.Status;
             }
         }
 

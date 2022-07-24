@@ -46,6 +46,7 @@ public class PlayerController : MonoBehaviour
     {
         RandomEncounterActive = true;
         equipmentManager.Equip((Equipment)Resources.Load("Items\\WoodenSword"), this);
+        equipmentManager.Equip((Equipment)Resources.Load("Items\\LeatherArmour"), this);
     }
 
 

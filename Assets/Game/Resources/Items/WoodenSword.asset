@@ -16,7 +16,7 @@ MonoBehaviour:
   itemDescription: Sword made of wood
   imageSprite: {fileID: 1098179606456428539, guid: 3f02b9bfd60e4a14790aa9ee98f93398, type: 3}
   defenseModifier: 0
-  attackModifier: 3
+  attackModifier: 1
   magicPowerModifier: 0
   magicDefenseModifier: 0
   equipSlot: 0
