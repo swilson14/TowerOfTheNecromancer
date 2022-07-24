@@ -16,7 +16,10 @@ public class StatusScreen : MonoBehaviour
                     label.text = $"Name: {player.name}";
                     break;
                 case "PlayerLevelInfo":
-                    label.text = $"Level: {player.player.Level}";
+                    label.text = $"Level: {player.player.Level}\n" +
+                        $"HP: {player.player.CurrentHP}/{player.player.MaxHp}\n" +
+                        $"Attack: {player.player.GetModifiedAttack()}\n" +
+                        $"Defense: {player.player.GetModifiedDefense()}";
                     break;
                 case "Weapon":
                     label.text = $"Weapon: {player.equipmentManager.currentEquipment[0].Name}";
