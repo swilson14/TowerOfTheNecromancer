@@ -6764,6 +6764,7 @@ GameObject:
   - component: {fileID: 1113335795}
   - component: {fileID: 1113335797}
   - component: {fileID: 1113335796}
+  - component: {fileID: 1113335798}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6860,6 +6861,7 @@ MonoBehaviour:
   BossLayer:
     serializedVersion: 2
     m_Bits: 256
+  equipmentManager: {fileID: 0}
 --- !u!95 &1113335795
 Animator:
   serializedVersion: 4
@@ -6927,6 +6929,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.9275515, y: 1.2996068}
   m_EdgeRadius: 0
+--- !u!114 &1113335798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113335791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f8f4f64a3febd34bbf9e5452280e861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1175387966
 GameObject:
   m_ObjectHideFlags: 0

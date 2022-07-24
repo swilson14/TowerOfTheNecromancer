@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class Player
 {
+
+
+
     int level;
     string name;
     const int startingLevel = 1;
@@ -15,6 +18,9 @@ public class Player
     const int startingMagicDefense = 5;
     const int startingSpeed = 5;
     const int startingMp = 0;
+
+    const int WeaponSlot = 0;
+    const int ArmourSlot = 1;
 
     public string Name { get { return name; } }
 
@@ -58,10 +64,11 @@ public class Player
         get { return startingSpeed + level; }
     }
 
+    private EquipmentManager equipmentManager;
 
     public List<LearnableSpell> LearnableSpells { get; set; }
 
-    public Player(string pName)
+    public Player(string pName, EquipmentManager pcEquipmentManager)
     {
         name = pName;
         level = startingLevel;
@@ -69,6 +76,7 @@ public class Player
         CurrentHP = MaxHp;
         currentExp = 0;
         expToLevel = 0;
+        equipmentManager = pcEquipmentManager;
     }
 
     public int GetExpForLevel(int level)
@@ -82,7 +90,7 @@ public class Player
 
     public bool TakeDamage(Monster attacker)
     {
-        int damage = Mathf.Max(1, attacker.Attack - this.Defense);
+        int damage = Mathf.Max(1, attacker.Attack - GetModifiedDefense());
 
         CurrentHP -= damage;
         if (CurrentHP <= 0)
@@ -110,5 +118,18 @@ public class Player
         return false;
     }
 
+    public int GetModifiedAttack()
+    {
+        int result = Attack + equipmentManager.currentEquipment[WeaponSlot].AttackModifier;
+
+        return result;
+    }
+
+    public int GetModifiedDefense()
+    {
+        int result = Defense + equipmentManager.currentEquipment[WeaponSlot].DefenseModifier;
+
+        return result;
+    }
 
 }

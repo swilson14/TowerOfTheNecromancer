@@ -106,7 +106,14 @@ public class menuController : MonoBehaviour
             YesNoOptions[0].gameObject.SetActive(true);
             YesNoOptions[1].gameObject.SetActive(true);
             InventoryDialogBox.SetActive(true);
-            InventoryDialogText.text = "Are you sure you wish to use that item?";
+            if (currentItemSlot.Item.GetType() == typeof(Equipment))
+            {
+                InventoryDialogText.text = $"Are you sure you wish to equip {currentItemSlot.Item.Name}?";               
+            }
+            else
+            {
+                InventoryDialogText.text = $"Are you sure you wish to use {currentItemSlot.Item.Name}?";
+            }
             menuState = MenuState.AreYouSure;            
         }
 
@@ -159,11 +166,12 @@ public class menuController : MonoBehaviour
 
     private IEnumerator UseItem()
     {
-        bool tryItem = currentItemSlot.Item.Use(playerController);
+        ItemBase currentItem = currentItemSlot.Item;
+        bool tryItem = currentItem.Use(playerController);
         menuState = MenuState.UseItem;
         if (tryItem)
         {
-            InventoryDialogText.text = $"You used {currentItemSlot.Item.name}";
+            InventoryDialogText.text = $"You used {currentItem.name}";
             playerController.PlayerInventory[currentItemSlotIndex].Quantity--;
             if (playerController.PlayerInventory[currentItemSlotIndex].Quantity == 0)
             {
@@ -171,14 +179,20 @@ public class menuController : MonoBehaviour
             }
             inventoryDisplay.LoadPlayerInventory();
         }
+        else if (currentItem.GetType() == typeof(Equipment))
+        {
+            InventoryDialogText.text = $"{currentItem.name} has been equipped";
+            inventoryDisplay.LoadPlayerInventory();
+        }
         else
         {
-            InventoryDialogText.text = $"{currentItemSlot.Item.name} can't be used right now";
+            InventoryDialogText.text = $"{currentItem.name} can't be used right now";
         }
 
         yield return new WaitForSeconds(1f);
-        InventoryDialogBox.SetActive(false);
         menuState = MenuState.Items;
+        InventoryDialogBox.SetActive(false);
+        
     }
 
     private void UpdateMenuSelection(int currentSelection, List<TMP_Text> menuTexts)

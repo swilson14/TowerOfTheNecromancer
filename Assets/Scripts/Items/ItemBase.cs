@@ -36,6 +36,18 @@ public class ItemBase : ScriptableObject
         return false;
     }
 
+    public void RemoveFromInventory(PlayerController player)
+    {
+        ItemSlot itemSlot = player.PlayerInventory.Find(x => x.Item == this);
+        if (itemSlot != null)
+        {
+            itemSlot.Quantity--;
+            if (itemSlot.Quantity <= 0)
+            {
+                player.PlayerInventory.RemoveAt(player.PlayerInventory.FindIndex(x => x.Item == this));
+            }
+        }
+    }
 
 
 }

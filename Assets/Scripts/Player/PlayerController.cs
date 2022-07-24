@@ -5,38 +5,47 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+
+
     [SerializeField] string playerName;
+    
+
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
     public bool RandomEncounterActive;
     public LayerMask BossLayer;
-    public List<ItemSlot> PlayerInventory; 
+    public List<ItemSlot> PlayerInventory;
+    public Player player;
+    public EquipmentManager equipmentManager;
+
 
     public event Action<bool> OnEncounter;
 
     private bool isMoving;
     private Vector2 input;
     private Animator animator;
-    public Player player;
+    
     
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
-        player = new Player(playerName);
+        equipmentManager = GetComponent<EquipmentManager>();
+        player = new Player(playerName, equipmentManager);
         ItemSlot slot = new ItemSlot();
         ItemSlot slot2 = new ItemSlot();
         slot.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
         slot.Quantity = 1;
+
         PlayerInventory = new List<ItemSlot>();
         PlayerInventory.Add(slot);
-
     }
 
     // Start is called before the first frame update
     void Start()
     {
         RandomEncounterActive = true;
+        equipmentManager.Equip((Equipment)Resources.Load("Items\\WoodenSword"), this);
     }
 
 
@@ -114,8 +123,11 @@ public class PlayerController : MonoBehaviour
         {
             return false;
         }
-        return true;
-        
+        return true;      
     }
+
+
+
+
 
 }

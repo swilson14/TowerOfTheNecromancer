@@ -60,7 +60,7 @@ public class Monster
 
     public bool TakeDamage(Player attacker)
     {
-        int damage = Mathf.Max(1, attacker.Attack - this.Defense);
+        int damage = Mathf.Max(1, attacker.GetModifiedAttack() - this.Defense);
 
         CurrentHP -= damage;
         if (CurrentHP <= 0)
