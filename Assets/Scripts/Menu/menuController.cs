@@ -117,7 +117,7 @@ public class menuController : MonoBehaviour
         {
             currentItemSlot = playerController.PlayerInventory[currentItemSlotIndex];
         }
-        if (Input.GetKeyDown(KeyCode.Z))
+        if (Input.GetKeyDown(KeyCode.Z) && playerController.PlayerInventory.Count > 0)
         {
             YesNoOptions[0].gameObject.SetActive(true);
             YesNoOptions[1].gameObject.SetActive(true);
