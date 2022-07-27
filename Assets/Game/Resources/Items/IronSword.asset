@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Iron Sword
   itemDescription: Sword made from Iron
-  imageSprite: {fileID: 0}
+  imageSprite: {fileID: -5557420877203330147, guid: 3f02b9bfd60e4a14790aa9ee98f93398, type: 3}
   defenseModifier: 0
   attackModifier: 3
   magicPowerModifier: 0

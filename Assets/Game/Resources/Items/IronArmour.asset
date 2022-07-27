@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Iron Armour
   itemDescription: Armour made from iron
-  imageSprite: {fileID: 0}
+  imageSprite: {fileID: 887818618787291353, guid: 4ccb0e2e5c4507741a4eaed11530083d, type: 3}
   defenseModifier: 3
   attackModifier: 0
   magicPowerModifier: 0

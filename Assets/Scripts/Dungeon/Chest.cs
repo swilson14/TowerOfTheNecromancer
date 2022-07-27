@@ -11,6 +11,7 @@ public class Chest : MonoBehaviour
     [SerializeField] PlayerController playerController;
 
     private bool playerInRange;
+    private bool chestUsed;
     private HealingItem smallHealthPotion;
     private Equipment IronSword;
     private Equipment IronArmour;
@@ -18,6 +19,7 @@ public class Chest : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        chestUsed = false;
         playerInRange = false;
         smallHealthPotion = (HealingItem)Resources.Load("Items\\SmallHealthPotion");
         IronSword = (Equipment)Resources.Load("Items\\IronSword");
@@ -33,7 +35,7 @@ public class Chest : MonoBehaviour
             {
                 DialogBox.SetActive(false);
             }
-            else
+            else if (!chestUsed)
             {
                 StartCoroutine(OpenChest());
             }
@@ -56,6 +58,7 @@ public class Chest : MonoBehaviour
 
 
         DialogBox.SetActive(false);
+        chestUsed = true;
         gameController.gameState = GameState.Explore;
         yield return null;
     }
