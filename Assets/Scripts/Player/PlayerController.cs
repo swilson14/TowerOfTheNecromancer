@@ -32,12 +32,9 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         equipmentManager = GetComponent<EquipmentManager>();
         player = new Player(playerName, equipmentManager);
-        ItemSlot slot = new ItemSlot();
-        ItemSlot slot2 = new ItemSlot();
-        slot.Item = (ItemBase)Resources.Load("Items\\Small Health Potion");
-        slot.Quantity = 1;
-
         PlayerInventory = new List<ItemSlot>();
+
+        ItemSlot slot = new ItemSlot((ItemBase)Resources.Load("Items\\SmallHealthPotion"),1);
         PlayerInventory.Add(slot);
     }
 
@@ -127,7 +124,20 @@ public class PlayerController : MonoBehaviour
         return true;      
     }
 
+    // Probably would be a bool that returns a false if unable to add item in a real game
+    public void AddItemToInventory(ItemBase item, int quantity)
+    {
+        ItemSlot existingItem = PlayerInventory.Find(i => i.Item == item);
 
+        if (existingItem != null)
+        {
+            existingItem.Quantity += quantity;
+        }
+        else 
+        {
+            PlayerInventory.Add(new ItemSlot(item, quantity));
+        }
+    }
 
 
 

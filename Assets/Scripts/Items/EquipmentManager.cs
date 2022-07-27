@@ -26,9 +26,7 @@ public class EquipmentManager : MonoBehaviour
             }
             else
             {
-                itemSlot = new ItemSlot();
-                itemSlot.Item = currentEquipment[slotIndex];
-                itemSlot.Quantity = 1;
+                itemSlot = new ItemSlot(currentEquipment[slotIndex],1);
                 player.PlayerInventory.Add(itemSlot);
             }
         }

@@ -11,4 +11,9 @@ public class ItemSlot
     public ItemBase Item { get {return item;} set { item = value; } }
     public int Quantity { get { return quantity; } set { quantity = value; } }
 
+    public ItemSlot(ItemBase newItem, int itemQuantity)
+    {
+        Item = newItem;
+        Quantity = itemQuantity;
+    }
 }
