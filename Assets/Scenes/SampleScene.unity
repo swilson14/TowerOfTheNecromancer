@@ -5587,7 +5587,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!61 &811150391
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5655,7 +5655,7 @@ SpriteRenderer:
   m_SortingLayerID: -475723803
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -4128261327662975977, guid: 6aac859ad5cdef1499ac2c6a5568d7f3, type: 3}
+  m_Sprite: {fileID: 1309399872, guid: ca137411ba086114ba22eb39679440ef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8062,7 +8062,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.02216962, y: -0.7022933}
+  m_Offset: {x: -0.0023563653, y: -0.7022933}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -8073,7 +8073,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.7117967, y: 0.6069801}
+  m_Size: {x: 0.87030387, y: 0.6069801}
   m_EdgeRadius: 0
 --- !u!114 &1288157119
 MonoBehaviour:
@@ -8091,6 +8091,10 @@ MonoBehaviour:
   Textbox: {fileID: 640723526}
   gameController: {fileID: 1963871708}
   playerController: {fileID: 1113335794}
+  chest: {fileID: 811150390}
+  OpenedChest: {fileID: 1505927079, guid: ca137411ba086114ba22eb39679440ef, type: 3}
+  ClosedChest: {fileID: 1309399872, guid: ca137411ba086114ba22eb39679440ef, type: 3}
+  currentFloor: 0
 --- !u!1 &1358453535
 GameObject:
   m_ObjectHideFlags: 0
@@ -9529,6 +9533,8 @@ MonoBehaviour:
   GameOverSceneIndex: 3
   _menuController: {fileID: 1691338371}
   _Switch: {fileID: 978568132}
+  chest: {fileID: 1288157119}
+  floors: 
 --- !u!4 &1963871709
 Transform:
   m_ObjectHideFlags: 0

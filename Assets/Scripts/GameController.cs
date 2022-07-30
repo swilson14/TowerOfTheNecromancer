@@ -43,8 +43,10 @@ public class GameController : MonoBehaviour
     [SerializeField] int GameOverSceneIndex;
     [SerializeField] menuController _menuController;
     [SerializeField] Switch _Switch;
+    [SerializeField] Chest chest;
 
-    List<bool> FloorsVisited = new List<bool>();
+    List<FloorObjects> floorObjectList;
+    public Floor[] floors;
 
     GameObject upstairs;
     GameObject downstairs;
@@ -53,6 +55,23 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
+        floorObjectList = new List<FloorObjects>();
+        floors = (Floor[])Enum.GetValues(typeof(Floor));
+        foreach (Floor f in floors)
+        {
+            if (f == Floor.Basement)
+            {
+                floorObjectList.Add(new FloorObjects(f, _Switch.gameObject.transform.position, false, true));
+            }
+            else
+            {
+
+                floorObjectList.Add(new FloorObjects(f, _Switch.gameObject.transform.position, false, false));
+            }
+        }
+        _Switch.floorObjectList = floorObjectList;
+        chest.floorObjectList = floorObjectList;
+
         gameState = GameState.Explore;
         floor = Floor.Basement;
 
@@ -112,6 +131,7 @@ public class GameController : MonoBehaviour
         if (fadeToBlack)
         {
             _Switch.currentFloor = floor;
+            chest.currentFloor = floor;
             floorText.SetActive(true);
             sequence.Append(blackoutSquareImg.DOFade(255f, 0.5f));
 
@@ -120,6 +140,7 @@ public class GameController : MonoBehaviour
                 downstairs.SetActive(true);
                 // Reset switch and check if Upstairs should be active
                 upstairs.SetActive(_Switch.ResetSwitch());
+                chest.ResetChest();
             }
             else if (floor == Floor._4F)
             {
@@ -127,12 +148,14 @@ public class GameController : MonoBehaviour
                 downstairs.SetActive(false);
                 upstairs.SetActive(false);
                 _Switch.gameObject.SetActive(false);
+                chest.transform.parent.gameObject.SetActive(false);
                 Boss.SetActive(true);
             }
             else
             {
                 downstairs.SetActive(false);
                 _Switch.ResetSwitch();
+                chest.ResetChest();
                 upstairs.SetActive(true);
             }
 

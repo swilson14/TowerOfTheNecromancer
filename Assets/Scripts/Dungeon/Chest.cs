@@ -2,28 +2,47 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using System;
 
 public class Chest : MonoBehaviour
 {
+    const int MinX = -6;
+    const int MaxX = 6;
+    const int MinY = -4;
+    const int MaxY = 3;
+
     [SerializeField] GameObject DialogBox;
     [SerializeField] TMP_Text Textbox;
     [SerializeField] GameController gameController;
     [SerializeField] PlayerController playerController;
+    [SerializeField] GameObject chest;
+    [SerializeField] Sprite OpenedChest;
+    [SerializeField] Sprite ClosedChest;
 
     private bool playerInRange;
     private bool chestUsed;
     private HealingItem smallHealthPotion;
     private Equipment IronSword;
     private Equipment IronArmour;
+    SpriteRenderer chestImage;
 
-    // Start is called before the first frame update
-    void Start()
+    public List<FloorObjects> floorObjectList;
+    public Floor currentFloor;
+
+    private void Awake()
     {
         chestUsed = false;
         playerInRange = false;
         smallHealthPotion = (HealingItem)Resources.Load("Items\\SmallHealthPotion");
         IronSword = (Equipment)Resources.Load("Items\\IronSword");
         IronArmour = (Equipment)Resources.Load("Items\\IronArmour");
+        chestImage = chest.GetComponent<SpriteRenderer>();
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
     }
 
     // Update is called once per frame
@@ -45,6 +64,7 @@ public class Chest : MonoBehaviour
     private IEnumerator OpenChest()
     {
         // Change to opened chest sprite
+        chestImage.sprite = OpenedChest;
         gameController.gameState = GameState.WaitForDialog;
         DialogBox.SetActive(true);
 
@@ -82,7 +102,7 @@ public class Chest : MonoBehaviour
     private ItemBase RandomChestItem()
     {
         ItemBase chestItem;
-        int random = Random.Range(0, 13);
+        int random = UnityEngine.Random.Range(0, 13);
         if (random < 11)
         {
             chestItem = smallHealthPotion;
@@ -96,8 +116,78 @@ public class Chest : MonoBehaviour
             chestItem = IronSword;
         }
         return chestItem;
-
     }
 
+    public void ResetChest()
+    {
+        FloorObjects floorObjects = floorObjectList.Find(s => s.Floor.Equals(currentFloor));
 
+        chestUsed = floorObjects.ChestOpened;
+
+        if (!floorObjects.FloorVisited)
+        {
+            bool spawnChest = false;
+
+            int spawnChance = UnityEngine.Random.Range(1, 6);
+
+            if (spawnChance == 1)
+            {
+                spawnChest = true;
+            }
+
+            if (spawnChest)
+            {
+                Vector3 switchPosition = floorObjects.SwitchPosition;
+                Vector3 chestPosition = RandomChestPosition(switchPosition);
+                chest.SetActive(true);
+                chestImage.sprite = ClosedChest;
+                floorObjects.ChestOnFloor = true;
+            }
+            else
+            {
+                chest.SetActive(false);
+            }
+
+        }
+        else 
+        {
+            if (floorObjects.ChestOnFloor)
+            {
+                chest.SetActive(true);
+                if (floorObjects.ChestOpened)
+                {
+                    chestImage.sprite = OpenedChest;
+                }
+                else
+                {
+                    chestImage.sprite = ClosedChest;
+                }
+            }
+            else 
+            {
+                chest.SetActive(false);
+            }
+        }
+
+        chest.transform.position = floorObjects.ChestPosition;
+        floorObjects.FloorVisited = true;
+    }
+
+    private Vector3 RandomChestPosition(Vector3 switchPosition)
+    {
+        Vector3 result = new Vector3();
+        float newX = UnityEngine.Random.Range(MinX, MaxX) + 0.5f;
+        float newY = UnityEngine.Random.Range(MinY, MaxY) + 0.5f;
+        Vector3 chestPosition = new Vector3(newX, newY, 0);
+        if (chestPosition != switchPosition)
+        {
+            return chestPosition;
+        }
+        else 
+        {
+            result = RandomChestPosition(switchPosition);
+        }
+
+        return result;
+    }
 }

@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        RandomEncounterActive = true;
+        RandomEncounterActive = false;
         equipmentManager.Equip((Equipment)Resources.Load("Items\\WoodenSword"), this);
         equipmentManager.Equip((Equipment)Resources.Load("Items\\LeatherArmour"), this);
     }
