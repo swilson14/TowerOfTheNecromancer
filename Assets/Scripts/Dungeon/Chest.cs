@@ -127,12 +127,11 @@ public class Chest : MonoBehaviour
         if (!floorObjects.FloorVisited)
         {
             bool spawnChest = false;
-
             int spawnChance = UnityEngine.Random.Range(1, 6);
 
             if (spawnChance == 1)
             {
-                spawnChest = true;
+               spawnChest = !gameController.chestSpawned;
             }
 
             if (spawnChest)

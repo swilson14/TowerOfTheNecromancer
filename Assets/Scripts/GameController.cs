@@ -51,6 +51,8 @@ public class GameController : MonoBehaviour
     GameObject upstairs;
     GameObject downstairs;
 
+    public bool chestSpawned;
+
     int FloorNumber = 0;
 
     private void Awake()
