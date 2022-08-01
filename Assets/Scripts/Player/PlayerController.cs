@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
     public bool RandomEncounterActive;
+
     public LayerMask BossLayer;
     public List<ItemSlot> PlayerInventory;
     public Player player;
@@ -60,12 +61,14 @@ public class PlayerController : MonoBehaviour
         if (input != Vector2.zero)
         {
             animator.SetFloat("moveX", input.x);
-            animator.SetFloat("moveY", input.y);         
+            animator.SetFloat("moveY", input.y);
         }
 
         animator.SetFloat("Speed", input.sqrMagnitude);
 
-        rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime);     
+        rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime);
+        // Check for encounters once after moving.
+        // CheckForEncounters();
     }
 
     public IEnumerator Teleport(Vector3 targetPos)

@@ -48,15 +48,18 @@ public class Chest : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         if (Input.GetKeyDown(KeyCode.Z) && playerInRange && gameController.gameState == GameState.Explore)
         {
             if (DialogBox.activeInHierarchy)
             {
                 DialogBox.SetActive(false);
             }
-            else if (!chestUsed)
+            else if (!chestUsed)               
             {
+                FloorObjects floorObjects = floorObjectList.Find(s => s.Floor.Equals(currentFloor));
                 StartCoroutine(OpenChest());
+                floorObjects.ChestOpened = true;
             }
         }
     }
@@ -79,6 +82,7 @@ public class Chest : MonoBehaviour
 
         DialogBox.SetActive(false);
         chestUsed = true;
+        
         gameController.gameState = GameState.Explore;
         yield return null;
     }
@@ -139,8 +143,10 @@ public class Chest : MonoBehaviour
                 Vector3 switchPosition = floorObjects.SwitchPosition;
                 Vector3 chestPosition = RandomChestPosition(switchPosition);
                 chest.SetActive(true);
+                floorObjects.ChestPosition = chestPosition;
                 chestImage.sprite = ClosedChest;
                 floorObjects.ChestOnFloor = true;
+                gameController.chestSpawned = true;
             }
             else
             {
