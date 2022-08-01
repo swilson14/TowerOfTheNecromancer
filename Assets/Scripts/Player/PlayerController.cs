@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
 
 
     [SerializeField] string playerName;
-    
+    [SerializeField] Rigidbody2D rb;
 
     public float moveSpeed;
     public LayerMask solidObjectsLayer;
@@ -21,7 +21,6 @@ public class PlayerController : MonoBehaviour
 
     public event Action<bool> OnEncounter;
 
-    private bool isMoving;
     private Vector2 input;
     private Animator animator;
     
@@ -41,7 +40,7 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        RandomEncounterActive = false;
+        RandomEncounterActive = true;
         equipmentManager.Equip((Equipment)Resources.Load("Items\\WoodenSword"), this);
         equipmentManager.Equip((Equipment)Resources.Load("Items\\LeatherArmour"), this);
     }
@@ -49,56 +48,29 @@ public class PlayerController : MonoBehaviour
 
     public void HandleUpdate()
     {
-        if (!isMoving)
+        input.x = Input.GetAxisRaw("Horizontal");
+        input.y = Input.GetAxisRaw("Vertical");
+
+        // Remove diagonal movement.
+        if (input.x != 0)
         {
-            input.x = Input.GetAxisRaw("Horizontal");
-            input.y = Input.GetAxisRaw("Vertical");
-
-            // Remove diagonal movement.
-            if (input.x != 0)
-            {
-                input.y = 0;
-            }
-
-            if (input != Vector2.zero)
-            {
-                animator.SetFloat("moveX",input.x);
-                animator.SetFloat("moveY",input.y);
-
-                var targetPos = transform.position;
-                targetPos.x += input.x;
-                targetPos.y += input.y;
-                if (IsWalkable(targetPos) == true)
-                {
-                    StartCoroutine(Move(targetPos));
-                }
-            }
-
+            input.y = 0;
         }
-        animator.SetBool("isMoving", isMoving);
-    }
 
-    IEnumerator Move(Vector3 targetPos)
-    {
-        isMoving = true;
-
-        while ((targetPos - transform.position).sqrMagnitude > Mathf.Epsilon && (targetPos - transform.position).sqrMagnitude < 2 && isMoving )
+        if (input != Vector2.zero)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
-            yield return null;
+            animator.SetFloat("moveX", input.x);
+            animator.SetFloat("moveY", input.y);         
         }
-        transform.position = targetPos;
 
-        isMoving = false;
+        animator.SetFloat("Speed", input.sqrMagnitude);
 
-        CheckForEncounters();
+        rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime);     
     }
 
     public IEnumerator Teleport(Vector3 targetPos)
     {
-        isMoving = false;
         yield return new WaitForSeconds(0.3f);
-        animator.SetBool("isMoving", false);
         transform.position = targetPos;
         yield return null;       
     }
@@ -109,22 +81,12 @@ public class PlayerController : MonoBehaviour
         {
             if (UnityEngine.Random.Range(1, 101) <= 10)
             {
-                animator.SetBool("isMoving", false);
                 OnEncounter(false);
             }
         }
-
-    }
-    private bool IsWalkable(Vector3 targetPos)
-    {
-        if (Physics2D.OverlapCircle(targetPos, 0.3f, solidObjectsLayer) != null)
-        {
-            return false;
-        }
-        return true;      
     }
 
-    // Probably would be a bool that returns a false if unable to add item in a real game
+    // Probably should be a bool that returns a false if unable to add item
     public void AddItemToInventory(ItemBase item, int quantity)
     {
         ItemSlot existingItem = PlayerInventory.Find(i => i.Item == item);

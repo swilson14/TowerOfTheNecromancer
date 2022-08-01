@@ -48,7 +48,7 @@ public class menuController : MonoBehaviour
             case MenuState.MenuSelection:
                 handleMenuSelection();
                 break;
-            case MenuState.Items:
+            case MenuState.Items:               
                 handleItemMenu();
                 break;
             case MenuState.AreYouSure:
@@ -57,7 +57,6 @@ public class menuController : MonoBehaviour
             case MenuState.Status:
                 handleStatusScreen();
                 break;
-
         }
 
     }
@@ -93,7 +92,9 @@ public class menuController : MonoBehaviour
         {
             if (currentMenuSelection == 0)
             {
+                
                 inventoryDisplay.gameObject.SetActive(true);
+                inventoryDisplay.LoadPlayerInventory();
                 menuState = MenuState.Items;
             }
             else if (currentMenuSelection == 1)
@@ -112,6 +113,7 @@ public class menuController : MonoBehaviour
 
     private void handleItemMenu()
     {
+        
         currentItemSlotIndex = inventoryDisplay.HandleItemSelection();
         if (currentItemSlotIndex >= 0)
         {
@@ -187,7 +189,7 @@ public class menuController : MonoBehaviour
         menuState = MenuState.UseItem;
         if (tryItem)
         {
-            InventoryDialogText.text = $"You used {currentItem.name}";
+            InventoryDialogText.text = $"You used {currentItem.Name}";
             playerController.PlayerInventory[currentItemSlotIndex].Quantity--;
             if (playerController.PlayerInventory[currentItemSlotIndex].Quantity == 0)
             {
@@ -197,12 +199,12 @@ public class menuController : MonoBehaviour
         }
         else if (currentItem.GetType() == typeof(Equipment))
         {
-            InventoryDialogText.text = $"{currentItem.name} has been equipped";
+            InventoryDialogText.text = $"{currentItem.Name} has been equipped";
             inventoryDisplay.LoadPlayerInventory();
         }
         else
         {
-            InventoryDialogText.text = $"{currentItem.name} can't be used right now";
+            InventoryDialogText.text = $"{currentItem.Name} can't be used right now";
         }
 
         yield return new WaitForSeconds(1f);

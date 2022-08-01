@@ -35,8 +35,7 @@ public class InventoryDisplay : MonoBehaviour
     }
 
     public void LoadPlayerInventory()
-    {
-        
+    {        
         if (player.PlayerInventory.Count > 0 && itemMenuSlots.Count == 0)
         {
             int invCount = 0;
@@ -69,8 +68,6 @@ public class InventoryDisplay : MonoBehaviour
         }
         else if (player.PlayerInventory.Count > 0 && itemMenuSlots.Count > 0 && player.PlayerInventory.Count != itemMenuSlots.Count)
         {
-            // Player has a different number of item slots than last refresh
-
             // Reset current item selection.
             currentItemSelection = 0;
 
