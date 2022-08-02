@@ -15,7 +15,6 @@ public class Chest : MonoBehaviour
     [SerializeField] TMP_Text Textbox;
     [SerializeField] GameController gameController;
     [SerializeField] PlayerController playerController;
-    [SerializeField] GameObject chest;
     [SerializeField] Sprite OpenedChest;
     [SerializeField] Sprite ClosedChest;
 
@@ -36,7 +35,7 @@ public class Chest : MonoBehaviour
         smallHealthPotion = (HealingItem)Resources.Load("Items\\SmallHealthPotion");
         IronSword = (Equipment)Resources.Load("Items\\IronSword");
         IronArmour = (Equipment)Resources.Load("Items\\IronArmour");
-        chestImage = chest.GetComponent<SpriteRenderer>();
+        chestImage = gameObject.GetComponent<SpriteRenderer>();
     }
 
     // Start is called before the first frame update
@@ -131,7 +130,7 @@ public class Chest : MonoBehaviour
         if (!floorObjects.FloorVisited)
         {
             bool spawnChest = false;
-            int spawnChance = UnityEngine.Random.Range(1, 6);
+            int spawnChance = UnityEngine.Random.Range(1, 2);
 
             if (spawnChance == 1)
             {
@@ -142,7 +141,7 @@ public class Chest : MonoBehaviour
             {
                 Vector3 switchPosition = floorObjects.SwitchPosition;
                 Vector3 chestPosition = RandomChestPosition(switchPosition);
-                chest.SetActive(true);
+                gameObject.SetActive(true);
                 floorObjects.ChestPosition = chestPosition;
                 chestImage.sprite = ClosedChest;
                 floorObjects.ChestOnFloor = true;
@@ -150,7 +149,7 @@ public class Chest : MonoBehaviour
             }
             else
             {
-                chest.SetActive(false);
+                gameObject.SetActive(false);
             }
 
         }
@@ -158,7 +157,7 @@ public class Chest : MonoBehaviour
         {
             if (floorObjects.ChestOnFloor)
             {
-                chest.SetActive(true);
+                gameObject.SetActive(true);
                 if (floorObjects.ChestOpened)
                 {
                     chestImage.sprite = OpenedChest;
@@ -170,11 +169,11 @@ public class Chest : MonoBehaviour
             }
             else 
             {
-                chest.SetActive(false);
+                gameObject.SetActive(false);
             }
         }
 
-        chest.transform.position = floorObjects.ChestPosition;
+        gameObject.transform.position = floorObjects.ChestPosition;
         floorObjects.FloorVisited = true;
     }
 

@@ -150,7 +150,7 @@ public class GameController : MonoBehaviour
                 downstairs.SetActive(false);
                 upstairs.SetActive(false);
                 _Switch.gameObject.SetActive(false);
-                chest.transform.parent.gameObject.SetActive(false);
+                chest.gameObject.SetActive(false);
                 Boss.SetActive(true);
             }
             else

@@ -24,8 +24,7 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 input;
     private Animator animator;
-    
-    
+    private Vector2 oldPosition;
 
     private void Awake()
     {
@@ -49,6 +48,12 @@ public class PlayerController : MonoBehaviour
 
     public void HandleUpdate()
     {
+
+        if (rb.position != oldPosition)
+        {
+            CheckForEncounters();
+        }
+
         input.x = Input.GetAxisRaw("Horizontal");
         input.y = Input.GetAxisRaw("Vertical");
 
@@ -67,8 +72,8 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat("Speed", input.sqrMagnitude);
 
         rb.MovePosition(rb.position + input * moveSpeed * Time.fixedDeltaTime);
-        // Check for encounters once after moving.
-        // CheckForEncounters();
+
+        oldPosition = rb.position;
     }
 
     public IEnumerator Teleport(Vector3 targetPos)
@@ -82,9 +87,9 @@ public class PlayerController : MonoBehaviour
     {
         if (RandomEncounterActive)
         {
-            if (UnityEngine.Random.Range(1, 101) <= 10)
+            if (UnityEngine.Random.Range(1, 1001) <= 10)
             {
-                OnEncounter(false);
+                OnEncounter(false);             
             }
         }
     }
