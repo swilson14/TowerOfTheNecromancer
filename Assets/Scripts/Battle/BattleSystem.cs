@@ -144,18 +144,33 @@ public class BattleSystem : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.DownArrow))
         {
-            if (currentAction < 1)
+            if (currentAction <= 1)
             {
-                currentAction++;
+                currentAction += 2;
             }
         }
         else if (Input.GetKeyDown(KeyCode.UpArrow))
         {
-            if (currentAction > 0)
+            if (currentAction > 1)
+            {
+                currentAction -= 2;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            if (currentAction % 2 == 0)
+            {
+                currentAction++;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            if (currentAction % 2 != 0)
             {
                 currentAction--;
             }
         }
+
         dialogBox.UpdateActionSelection(currentAction);
 
         if (Input.GetKeyDown(KeyCode.Z))
@@ -164,11 +179,19 @@ public class BattleSystem : MonoBehaviour
             {
                 dialogBox.EnableActionSelector(false);
                 dialogBox.EnableDialogText(true);
-                StartCoroutine(PlayerAttack());            
+                StartCoroutine(PlayerAttack());
             }
             else if (currentAction == 1)
             {
-                StartCoroutine(TryToFlee());              
+                // Battle Item Menu
+            }
+            else if (currentAction == 2)
+            {
+                // Skills/Spells Menu
+            }
+            else if (currentAction == 3)
+            {
+                StartCoroutine(TryToFlee());
             }
         }
 
