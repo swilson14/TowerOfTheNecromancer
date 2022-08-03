@@ -9,7 +9,8 @@ public enum BattleState
     StartState,
     ActionSelection,
     PerformAttack,
-    Busy
+    Busy,
+    Inventory
 }
 public enum BattleResult
 {
@@ -26,7 +27,7 @@ public class BattleSystem : MonoBehaviour
     [SerializeField] BattleHud playerHud;
     [SerializeField] BattleHud enemyHud;
     [SerializeField] BattleDialogBox dialogBox;
-    
+    [SerializeField] InventoryDisplay inventory;
 
     public event Action<BattleResult> OnBattleOver;
 
@@ -134,10 +135,34 @@ public class BattleSystem : MonoBehaviour
 
     public void HandleUpdate()
     {
-        if (state == BattleState.ActionSelection)
+        switch (state)
         {
-            HandleActionSelection();
+            case BattleState.ActionSelection:
+                HandleActionSelection();
+                break;
+            case BattleState.Inventory:
+                HandleInventory();
+                break;
         }
+    }
+
+    private void HandleInventory()
+    {
+        inventory.onInventoryClose += CloseInventory;
+        inventory.onItemUsed += UseItemAction;
+        inventory.HandleItems();
+    }
+
+    private void UseItemAction(ItemSlot obj)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void CloseInventory()
+    {
+        inventory.gameObject.SetActive(false);
+        inventory.inventoryState = InventoryState.normal;
+        state = BattleState.ActionSelection;
     }
 
     void HandleActionSelection()
@@ -184,6 +209,7 @@ public class BattleSystem : MonoBehaviour
             else if (currentAction == 1)
             {
                 // Battle Item Menu
+                OpenInventory();
             }
             else if (currentAction == 2)
             {
@@ -195,6 +221,13 @@ public class BattleSystem : MonoBehaviour
             }
         }
 
+    }
+
+    private void OpenInventory()
+    {    
+        inventory.gameObject.SetActive(true);
+        inventory.LoadPlayerInventory();
+        state = BattleState.Inventory;
     }
 
     void ChooseFirstTurn()

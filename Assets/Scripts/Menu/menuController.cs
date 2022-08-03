@@ -16,7 +16,6 @@ public enum MenuState
 public class menuController : MonoBehaviour
 {
     int currentMenuSelection;
-    int AreYouSureSelection;
     [SerializeField] List<TMP_Text> parentMenuTexts;
     [SerializeField] Color highlightedColor;
     [SerializeField] InventoryDisplay inventoryDisplay;
@@ -26,8 +25,6 @@ public class menuController : MonoBehaviour
     [SerializeField] PlayerController playerController;
     [SerializeField] StatusScreen statusScreen;
 
-    ItemSlot currentItemSlot;
-    int currentItemSlotIndex;
 
     public MenuState menuState;
 
@@ -36,7 +33,6 @@ public class menuController : MonoBehaviour
     public void Awake()
     {
         currentMenuSelection = 0;
-        AreYouSureSelection = 0;
         menuState = MenuState.MenuSelection;
     }
 
@@ -51,11 +47,10 @@ public class menuController : MonoBehaviour
             case MenuState.Items:               
                 handleItemMenu();
                 break;
-            case MenuState.AreYouSure:
-                handleAreYouSure();
-                break;
             case MenuState.Status:
                 handleStatusScreen();
+                break;
+            default:
                 break;
         }
 
@@ -113,105 +108,17 @@ public class menuController : MonoBehaviour
 
     private void handleItemMenu()
     {
-        
-        currentItemSlotIndex = inventoryDisplay.HandleItemSelection();
-        if (currentItemSlotIndex >= 0)
-        {
-            currentItemSlot = playerController.PlayerInventory[currentItemSlotIndex];
-        }
-        if (Input.GetKeyDown(KeyCode.Z) && playerController.PlayerInventory.Count > 0)
-        {
-            YesNoOptions[0].gameObject.SetActive(true);
-            YesNoOptions[1].gameObject.SetActive(true);
-            InventoryDialogBox.SetActive(true);
-            if (currentItemSlot.Item.GetType() == typeof(Equipment))
-            {
-                InventoryDialogText.text = $"Are you sure you wish to equip {currentItemSlot.Item.Name}?";               
-            }
-            else
-            {
-                InventoryDialogText.text = $"Are you sure you wish to use {currentItemSlot.Item.Name}?";
-            }
-            menuState = MenuState.AreYouSure;            
-        }
-
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            inventoryDisplay.gameObject.SetActive(false);
-            menuState = MenuState.MenuSelection;
-        }
+        inventoryDisplay.onInventoryClose += CloseInventory;
+        inventoryDisplay.HandleItems();
     }
 
-    private void handleAreYouSure()
-    {
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            if (AreYouSureSelection < 1)
-            {
-                AreYouSureSelection++;
-            }
-        }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            if (AreYouSureSelection > 0)
-            {
-                AreYouSureSelection--;
-            }
-        }
-
-        UpdateMenuSelection(AreYouSureSelection, YesNoOptions);
-
-        if (Input.GetKeyDown(KeyCode.Z) && AreYouSureSelection == 0)
-        {           
-            YesNoOptions[0].gameObject.SetActive(false);
-            YesNoOptions[1].gameObject.SetActive(false);
-            
-            StartCoroutine(UseItem());
-        }
-        else if (Input.GetKeyDown(KeyCode.Z) && AreYouSureSelection == 1)
-        {
-            InventoryDialogBox.SetActive(false);
-            menuState = MenuState.Items;
-        }
-        else if (Input.GetKeyDown(KeyCode.X))
-        {
-            InventoryDialogBox.SetActive(false);
-            menuState = MenuState.Items;
-        }
-
-
+    private void CloseInventory()
+    {       
+        inventoryDisplay.gameObject.SetActive(false);
+        inventoryDisplay.inventoryState = InventoryState.normal;
+        menuState = MenuState.MenuSelection;
     }
 
-    private IEnumerator UseItem()
-    {
-        ItemBase currentItem = currentItemSlot.Item;
-        bool tryItem = currentItem.Use(playerController);
-        menuState = MenuState.UseItem;
-        if (tryItem)
-        {
-            InventoryDialogText.text = $"You used {currentItem.Name}";
-            playerController.PlayerInventory[currentItemSlotIndex].Quantity--;
-            if (playerController.PlayerInventory[currentItemSlotIndex].Quantity == 0)
-            {
-                playerController.PlayerInventory.Remove(currentItemSlot);
-            }
-            inventoryDisplay.LoadPlayerInventory();
-        }
-        else if (currentItem.GetType() == typeof(Equipment))
-        {
-            InventoryDialogText.text = $"{currentItem.Name} has been equipped";
-            inventoryDisplay.LoadPlayerInventory();
-        }
-        else
-        {
-            InventoryDialogText.text = $"{currentItem.Name} can't be used right now";
-        }
-
-        yield return new WaitForSeconds(1f);
-        menuState = MenuState.Items;
-        InventoryDialogBox.SetActive(false);
-        
-    }
 
     private void UpdateMenuSelection(int currentSelection, List<TMP_Text> menuTexts)
     {
