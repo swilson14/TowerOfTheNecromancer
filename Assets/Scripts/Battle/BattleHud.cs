@@ -41,6 +41,13 @@ public class BattleHud : MonoBehaviour
         normalizedHp = (float)_player.CurrentHP / _player.MaxHp;
         yield return hpBar.SetHpSmooth(normalizedHp);
     }
+
+    public void SetPlayerHP()
+    {
+        normalizedHp = (float)_player.CurrentHP / _player.MaxHp;
+        hpBar.SetHP(normalizedHp);
+    }
+
     public IEnumerator UpdateMonsterHP()
     {
         normalizedHp = (float)_monster.CurrentHP / _monster.MaxHp;

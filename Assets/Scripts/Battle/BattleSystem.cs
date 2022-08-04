@@ -111,6 +111,7 @@ public class BattleSystem : MonoBehaviour
     IEnumerator EnemyAttack()
     {
         state = BattleState.PerformAttack;
+ 
         yield return dialogBox.TypeDialog($"{enemyUnit.Monster.monsterBase.Name} attacked");
         enemyUnit.PlayAttackAnimation();
         yield return new WaitForSeconds(1f);
@@ -143,6 +144,8 @@ public class BattleSystem : MonoBehaviour
             case BattleState.Inventory:
                 HandleInventory();
                 break;
+            default:
+                break;
         }
     }
 
@@ -153,15 +156,22 @@ public class BattleSystem : MonoBehaviour
         inventory.HandleItems();
     }
 
-    private void UseItemAction(ItemSlot obj)
+    private void UseItemAction()
     {
-        throw new NotImplementedException();
+        if (state == BattleState.Inventory)
+        {
+            state = BattleState.Busy;
+            inventory.onItemUsed -= UseItemAction;
+            inventory.gameObject.SetActive(false);
+            dialogBox.EnableActionSelector(false);
+            playerHud.SetPlayerHP();
+            StartCoroutine(EnemyAttack());
+        }
     }
 
     private void CloseInventory()
     {
         inventory.gameObject.SetActive(false);
-        inventory.inventoryState = InventoryState.normal;
         state = BattleState.ActionSelection;
     }
 
@@ -239,8 +249,7 @@ public class BattleSystem : MonoBehaviour
         else 
         {
             StartCoroutine(EnemyAttack());
-        }
-        
+        }       
     }
 
 

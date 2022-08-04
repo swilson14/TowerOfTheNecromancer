@@ -9,7 +9,8 @@ public enum InventoryState
 {
     normal,
     areYouSure,
-    busy
+    busy,
+    closed
 }
 
 public class InventoryDisplay : MonoBehaviour
@@ -34,7 +35,7 @@ public class InventoryDisplay : MonoBehaviour
     RectTransform ItemListRect;
 
     public event Action onInventoryClose;
-    public event Action<ItemSlot> onItemUsed;
+    public event Action onItemUsed;
 
 
     const int ItemsInViewport = 6;
@@ -116,6 +117,7 @@ public class InventoryDisplay : MonoBehaviour
             ItemUI.transform.Find("ItemCount").GetComponent<TMP_Text>().text = "";
             CurrentItemIcon.SetActive(false);
             CurrentItemDescription.text = "";
+            itemMenuSlots.Add(ItemUI);
         }
     }
 
@@ -145,6 +147,7 @@ public class InventoryDisplay : MonoBehaviour
         }
         else
         {
+            LoadPlayerInventory();
             itemMenuSlots[0].transform.Find("ItemName").GetComponent<TMP_Text>().color = Color.black;
             return -1;
         }
@@ -153,47 +156,55 @@ public class InventoryDisplay : MonoBehaviour
 
     public void HandleItems()
     {
-        if (inventoryState == InventoryState.normal)
+        switch (inventoryState)
         {
-            currentItemSlotIndex = HandleItemSelection();
-            if (currentItemSlotIndex >= 0)
-            {
-                currentItemSlot = player.PlayerInventory[currentItemSlotIndex];
-            }
+            case InventoryState.normal:
+                HandleNormalInventory();
+                break;
+            case InventoryState.areYouSure:
+                handleAreYouSure();
+                break;
+            default:
+                break;
 
-            if (Input.GetKeyDown(KeyCode.Z) && player.PlayerInventory.Count > 0)
-            {
-
-                InventoryDialogBox.SetActive(true);
-                if (currentItemSlot.Item.GetType() == typeof(Equipment))
-                {
-                    InventoryDialogText.text = $"Are you sure you wish to equip {currentItemSlot.Item.Name}?";
-                    YesNoOptions[0].gameObject.SetActive(true);
-                    YesNoOptions[1].gameObject.SetActive(true);
-                    inventoryState = InventoryState.areYouSure;
-                }
-                else
-                {
-                    InventoryDialogText.text = $"Are you sure you wish to use {currentItemSlot.Item.Name}?";
-                    YesNoOptions[0].gameObject.SetActive(true);
-                    YesNoOptions[1].gameObject.SetActive(true);
-                    inventoryState = InventoryState.areYouSure;
-                }
-
-                
-            }
-            if (Input.GetKeyDown(KeyCode.X))
-            {
-                // Exit Inventory event              
-                gameObject.SetActive(false);
-                onInventoryClose();
-            }
         }
-        else if (inventoryState == InventoryState.areYouSure)
+    }
+
+    private void HandleNormalInventory()
+    {
+
+        currentItemSlotIndex = HandleItemSelection();
+        if (currentItemSlotIndex >= 0)
         {
-            handleAreYouSure();
+            currentItemSlot = player.PlayerInventory[currentItemSlotIndex];
         }
 
+
+        if (Input.GetKeyDown(KeyCode.Z) && player.PlayerInventory.Count > 0)
+        {
+
+            InventoryDialogBox.SetActive(true);
+            if (currentItemSlot.Item.GetType() == typeof(Equipment))
+            {
+                InventoryDialogText.text = $"Are you sure you wish to equip {currentItemSlot.Item.Name}?";
+                YesNoOptions[0].gameObject.SetActive(true);
+                YesNoOptions[1].gameObject.SetActive(true);
+                inventoryState = InventoryState.areYouSure;
+            }
+            else
+            {
+                InventoryDialogText.text = $"Are you sure you wish to use {currentItemSlot.Item.Name}?";
+                YesNoOptions[0].gameObject.SetActive(true);
+                YesNoOptions[1].gameObject.SetActive(true);
+                inventoryState = InventoryState.areYouSure;
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            // Exit Inventory event              
+            gameObject.SetActive(false);
+            onInventoryClose();
+        }
     }
 
     private void handleAreYouSure()
@@ -236,7 +247,7 @@ public class InventoryDisplay : MonoBehaviour
 
     private IEnumerator UseItem(ItemSlot currentItemSlot)
     {
-       inventoryState = InventoryState.busy;
+        inventoryState = InventoryState.busy;
         ItemBase currentItem = currentItemSlot.Item;
         int currentItemSlotIndex = player.PlayerInventory.IndexOf(currentItemSlot);
 
@@ -251,11 +262,17 @@ public class InventoryDisplay : MonoBehaviour
                 player.PlayerInventory.Remove(currentItemSlot);
             }
             LoadPlayerInventory();
+            yield return new WaitForSeconds(0.5f);
+            InventoryDialogBox.SetActive(false);
+            inventoryState = InventoryState.normal;
+            onItemUsed();
         }
         else if (currentItem.GetType() == typeof(Equipment))
         {
             InventoryDialogText.text = $"{currentItem.Name} has been equipped";
             LoadPlayerInventory();
+            inventoryState = InventoryState.normal;
+            onItemUsed();
         }
         else
         {
@@ -263,7 +280,10 @@ public class InventoryDisplay : MonoBehaviour
         }
 
         yield return new WaitForSeconds(1f);
-        inventoryState = InventoryState.normal;
+        if (gameController.gameState == GameState.Explore)
+        {
+            inventoryState = InventoryState.normal;
+        }
         InventoryDialogBox.SetActive(false);
 
     }
