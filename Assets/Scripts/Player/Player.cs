@@ -17,7 +17,7 @@ public class Player
     const int startingMagicPower = 0;
     const int startingMagicDefense = 5;
     const int startingSpeed = 5;
-    const int startingMp = 0;
+    const int startingMp = 2;
 
     const int WeaponSlot = 0;
     const int ArmourSlot = 1;
@@ -30,14 +30,21 @@ public class Player
 
     public int expToLevel;
     public int CurrentHP { get; set; }
-    public int MaxMp { get; set; }
 
+    public int CurrentMP { get; set; }
 
     public int MaxHp
     {
         get { return Mathf.FloorToInt(startingHp + 5 * level) ; }
       
     }
+
+    public int MaxMp
+    {
+        get { return Mathf.FloorToInt(startingMp * level); }
+
+    }
+
 
     public int Attack
     {
@@ -72,8 +79,8 @@ public class Player
     {
         name = pName;
         level = startingLevel;
-        MaxMp = startingMp;
         CurrentHP = MaxHp;
+        CurrentMP = MaxMp;
         currentExp = 0;
         expToLevel = 0;
         equipmentManager = pcEquipmentManager;

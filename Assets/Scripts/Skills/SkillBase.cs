@@ -2,17 +2,34 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SkillBase : MonoBehaviour
+[CreateAssetMenu(fileName = "Skill", menuName = "Skill/Create new skill")]
+public class SkillBase : ScriptableObject
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] string skillName;
+
+    [TextArea]
+    [SerializeField] string description;
+    
+    [SerializeField] float attackMultiplier;
+    [SerializeField] int mP;
+
+    public string SkillName
     {
-        
+        get { return skillName; }
     }
 
-    // Update is called once per frame
-    void Update()
+    public string Description
     {
-        
+        get { return description; }
     }
+    public float AttackMultiplier
+    {
+        get { return attackMultiplier; }
+    }
+
+    public int MP
+    {
+        get { return mP; }
+    }
+
 }
