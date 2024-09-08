@@ -33,7 +33,7 @@ public class PrologueScreen : MonoBehaviour
     {
         yield return TypeDialog("One day while visiting a book store you find an old decrepit book", PrologueLine1);
         PrologueLine1.DOFade(0, 2f);
-        yield return TypeDialog("You can only make out part of the title Necro_ Book of_", PrologueLine2);
+        yield return TypeDialog("You can only make out part of the title Necro- Book of-", PrologueLine2);
         PrologueLine2.DOFade(0, 2f);
         yield return TypeDialog("The sound of chilling laughter rings in your ears and suddenly everything goes black", PrologueLine3);
         PrologueLine3.DOFade(0, 2f);
