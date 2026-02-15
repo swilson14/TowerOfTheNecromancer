@@ -9,3 +9,10 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176732
+  packageName: Text to TextMesh Pro Upgrade Tool
+  packageVersion: 1.2.0
+  assetPath: Assets/Plugins/TextToTMP/Editor/ReferenceCollection.cs
+  uploadId: 757785

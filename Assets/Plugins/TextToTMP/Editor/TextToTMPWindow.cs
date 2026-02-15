@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using TMPro;
 using UnityEditor;
@@ -8,14 +9,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
-#if UNITY_2018_3_OR_NEWER
-using PrefabStage = UnityEditor.SceneManagement.PrefabStage;
-using PrefabStageUtility = UnityEditor.SceneManagement.PrefabStageUtility;
-#endif
 
 namespace TextToTMPNamespace
 {
-	public partial class TextToTMPWindow : EditorWindow
+	public partial class TextToTMPWindow : EditorWindow, IHasCustomMenu
 	{
 		private enum UpgradeStage { InitializeAndCollectReferences, UpgradeScripts, PendingUpgradeScriptsCompletion, UpgradeComponents, UpdateReferences, Finished };
 
@@ -29,6 +26,16 @@ namespace TextToTMPNamespace
 			public Material tmpFontMaterialShadow;
 			public Material tmpFontMaterialOutline;
 			public Material tmpFontMaterialShadowAndOutline;
+		}
+
+		[Serializable]
+		private class SaveData
+		{
+			public List<Object> upgradeTargets;
+			public List<FontUpgrade> fontUpgrades;
+			public bool upgradeScenes;
+			public bool alwaysUseOverflowForNonWrappingTexts;
+			public bool saveDataValidityCheck;
 		}
 		#endregion
 
@@ -53,7 +60,7 @@ namespace TextToTMPNamespace
 		private ObjectsToUpgradeList assetsToUpgrade = new ObjectsToUpgradeList();
 		private ObjectsToUpgradeList scenesToUpgrade = new ObjectsToUpgradeList();
 
-		private StringBuilder stringBuilder = new StringBuilder( 1024 );
+		private readonly StringBuilder stringBuilder = new StringBuilder( 8192 );
 		private Vector2 scrollPos;
 
 		[MenuItem( "Window/Upgrade Text to TMP" )]
@@ -89,11 +96,60 @@ namespace TextToTMPNamespace
 			}
 		}
 
+		void IHasCustomMenu.AddItemsToMenu( GenericMenu menu )
+		{
+			if( stage == UpgradeStage.InitializeAndCollectReferences )
+			{
+				menu.AddItem( new GUIContent( "Save Settings" ), false, () =>
+				{
+					string savePath = EditorUtility.SaveFilePanel( "Save Settings To", "Library", "TextToTMP Settings", "json" );
+					if( !string.IsNullOrEmpty( savePath ) )
+					{
+						File.WriteAllText( savePath, EditorJsonUtility.ToJson( new SaveData()
+						{
+							upgradeTargets = upgradeTargets,
+							fontUpgrades = fontUpgrades,
+							upgradeScenes = upgradeScenes,
+							alwaysUseOverflowForNonWrappingTexts = alwaysUseOverflowForNonWrappingTexts,
+							saveDataValidityCheck = true
+						}, true ) );
+					}
+				} );
+
+				menu.AddItem( new GUIContent( "Load Settings" ), false, () =>
+				{
+					string loadPath = EditorUtility.OpenFilePanel( "Load Settings From", "Library", "json" );
+					if( !string.IsNullOrEmpty( loadPath ) )
+					{
+						SaveData saveData = new SaveData();
+						EditorJsonUtility.FromJsonOverwrite( File.ReadAllText( loadPath ), saveData );
+						if( !saveData.saveDataValidityCheck ) // If a random JSON file is loaded, it won't overwrite all the settings by mistake
+							Debug.LogWarning( "Selected an invalid save data JSON file!" );
+						else
+						{
+							upgradeTargets = saveData.upgradeTargets;
+							fontUpgrades = saveData.fontUpgrades;
+							upgradeScenes = saveData.upgradeScenes;
+							alwaysUseOverflowForNonWrappingTexts = saveData.alwaysUseOverflowForNonWrappingTexts;
+
+							Repaint();
+						}
+					}
+				} );
+			}
+		}
+
 		private void OnGUI()
 		{
 			if( EditorApplication.isPlaying )
 			{
 				EditorGUILayout.HelpBox( "Text To TMP can't work while in Play Mode.", MessageType.Error );
+				return;
+			}
+
+			if( EditorApplication.isCompiling )
+			{
+				EditorGUILayout.HelpBox( "Waiting for Unity to finish compiling the scripts", MessageType.Info );
 				return;
 			}
 
@@ -103,14 +159,12 @@ namespace TextToTMPNamespace
 				return;
 			}
 
-#if UNITY_2018_3_OR_NEWER
-			UnityEditor.SceneManagement.PrefabStage openPrefabStage = UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
+			PrefabStage openPrefabStage = PrefabStageUtility.GetCurrentPrefabStage();
 			if( openPrefabStage != null && openPrefabStage.stageHandle.IsValid() && openPrefabStage.scene.isDirty )
 			{
 				EditorGUILayout.HelpBox( "Text To TMP can't work while there are unsaved changes in the Prefab stage.", MessageType.Error );
 				return;
 			}
-#endif
 
 			if( boldWordWrappedLabel == null )
 				boldWordWrappedLabel = new GUIStyle( EditorStyles.boldLabel ) { wordWrap = true };
@@ -298,7 +352,6 @@ namespace TextToTMPNamespace
 
 				EditorGUILayout.Space();
 
-#if UNITY_2017_3_OR_NEWER
 				GUILayout.Label( "TextMesh Pro's Assembly Definition File (if exists) will be added to these Assembly Definition Files' 'Assembly Definition References' list:", boldWordWrappedLabel );
 
 				if( assemblyDefinitionFilesToUpgrade.Length > 0 )
@@ -307,18 +360,13 @@ namespace TextToTMPNamespace
 					GUILayout.Label( "<None>" );
 
 				EditorGUILayout.Space();
-#endif
 
 				EditorGUILayout.HelpBox( BACKUP_PROJECT_WARNING, MessageType.Warning );
 				EditorGUILayout.HelpBox( DONT_CLOSE_WINDOW_WARNING, MessageType.Warning );
 
 				EditorGUILayout.Space();
 
-#if UNITY_2017_3_OR_NEWER
 				GUI.enabled = scriptsToUpgrade.EnabledCount > 0 | assemblyDefinitionFilesToUpgrade.EnabledCount > 0;
-#else
-				GUI.enabled = scriptsToUpgrade.EnabledCount > 0;
-#endif
 				if( GUILayout.Button( "UPGRADE SCRIPTS", GL_HEIGHT_30 ) && EditorUtility.DisplayDialog( "Warning", BACKUP_PROJECT_WARNING, "Got it!", "Cancel" ) && EditorUtility.DisplayDialog( "Warning", DONT_CLOSE_WINDOW_WARNING, "Got it!", "Cancel" ) )
 				{
 					AssetDatabase.SaveAssets();
@@ -340,15 +388,9 @@ namespace TextToTMPNamespace
 			else if( stage == UpgradeStage.PendingUpgradeScriptsCompletion )
 			{
 				GUILayout.Box( "Step 1/3: Upgrading Scripts", GL_EXPAND_WIDTH );
-
-				if( EditorApplication.isCompiling )
-					GUILayout.Label( "Waiting for Unity to finish compiling the scripts...", boldWordWrappedLabel );
-				else
-					GUILayout.Label( FIX_COMPILATION_ERRORS_WARNING, boldWordWrappedLabel );
-
+				GUILayout.Label( FIX_COMPILATION_ERRORS_WARNING, boldWordWrappedLabel );
 				EditorGUILayout.Space();
 
-				GUI.enabled = !EditorApplication.isCompiling;
 				if( GUILayout.Button( "NEXT STEP", GL_HEIGHT_30 ) && EditorUtility.DisplayDialog( "Warning", FIX_COMPILATION_ERRORS_WARNING, "Got it!", "Cancel" ) )
 					SwitchStage( UpgradeStage.UpgradeComponents );
 
@@ -449,9 +491,7 @@ namespace TextToTMPNamespace
 			assetsToUpgrade.Clear();
 			scenesToUpgrade.Clear();
 			scriptsToUpgrade.Clear();
-#if UNITY_2017_3_OR_NEWER
 			assemblyDefinitionFilesToUpgrade.Clear();
-#endif
 
 			HashSet<string> upgradeTargetsSet = new HashSet<string>();
 			for( int i = 0; i < upgradeTargets.Count; i++ )
@@ -497,10 +537,8 @@ namespace TextToTMPNamespace
 				}
 				if( assetPath.EndsWith( ".cs", StringComparison.OrdinalIgnoreCase ) )
 					AddScriptToUpgrade( assetPath );
-#if UNITY_2017_3_OR_NEWER
 				else if( assetPath.EndsWith( ".asmdef", StringComparison.OrdinalIgnoreCase ) )
 					assemblyDefinitionFilesToUpgrade.Add( assetPath );
-#endif
 				else if( AssetDatabase.LoadAssetAtPath<GameObject>( assetPath ) || AssetDatabase.LoadAssetAtPath<ScriptableObject>( assetPath ) )
 					assetsToUpgrade.Add( assetPath );
 			}
@@ -523,10 +561,6 @@ namespace TextToTMPNamespace
 
 		private TMP_FontAsset GetCorrespondingTMPFontAsset( Font font, Component source, out Material fontMaterial )
 		{
-			fontMaterial = null;
-			if( !font )
-				return null;
-
 			FontUpgrade fontUpgrade = fontUpgrades[0];
 			for( int i = 1; i < fontUpgrades.Count; i++ )
 			{
@@ -564,7 +598,7 @@ namespace TextToTMPNamespace
 				{
 					if( modifierComponents[i] && ( modifierComponents[i].GetType() == typeof( Shadow ) || modifierComponents[i].GetType() == typeof( Outline ) ) )
 					{
-						stringBuilder.AppendLine( "Removing " + modifierComponents[i].GetType().Name + " component from " + GetPathOfObject( source.transform ) );
+						stringBuilder.Append( "Removing " ).Append( modifierComponents[i].GetType().Name ).Append( " component from " ).AppendLine( GetPathOfObject( source.transform ) );
 						DestroyImmediate( modifierComponents[i], true );
 					}
 				}

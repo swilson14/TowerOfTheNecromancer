@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
@@ -166,6 +165,21 @@ namespace TextToTMPNamespace
 			return null;
 		}
 
+		private bool ComponentHasAnyPrefabInstanceModifications( Object component )
+		{
+			if( PrefabUtility.IsPartOfPrefabInstance( component ) )
+			{
+				SerializedProperty iterator = new SerializedObject( component ).GetIterator();
+				while( iterator.Next( true ) )
+				{
+					if( iterator.prefabOverride )
+						return true;
+				}
+			}
+
+			return false;
+		}
+
 		private string GetPathOfObject( Transform obj )
 		{
 			string result = obj.name;
@@ -180,9 +194,9 @@ namespace TextToTMPNamespace
 
 		private bool AreScenesSaved()
 		{
-			for( int i = 0; i < SceneManager.loadedSceneCount; i++ )
+			for( int i = 0; i < SceneManager.sceneCount; i++ )
 			{
-				Scene scene = EditorSceneManager.GetSceneAt( i );
+				Scene scene = SceneManager.GetSceneAt( i );
 				if( scene.isDirty || string.IsNullOrEmpty( scene.path ) )
 					return false;
 			}
